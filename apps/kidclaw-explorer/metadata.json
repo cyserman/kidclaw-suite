@@ -1,0 +1,5 @@
+{
+  "name": "KidClaw Explorer",
+  "description": "A cheerful, glassmorphic educational app for kids featuring phonics, math, and science with voice interaction.",
+  "requestFramePermissions": ["microphone"]
+}

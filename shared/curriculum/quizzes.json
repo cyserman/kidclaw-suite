@@ -1,0 +1,122 @@
+[
+  {
+    "subject": "Geography",
+    "question": "How many continents are on planet Earth?",
+    "options": ["3 continents", "5 continents", "7 continents", "10 continents"],
+    "correctAnswer": 2
+  },
+  {
+    "subject": "Geography",
+    "question": "Which ocean is the biggest ocean on Earth?",
+    "options": ["Pacific Ocean", "Atlantic Ocean", "Arctic Ocean", "Indian Ocean"],
+    "correctAnswer": 0
+  },
+  {
+    "subject": "Geography",
+    "question": "What do we call moving fresh water that travels across the land?",
+    "options": ["A mountain", "A river", "A desert", "An island"],
+    "correctAnswer": 1
+  },
+  {
+    "subject": "Geography",
+    "question": "What covers most of our big blue planet Earth?",
+    "options": ["Sand", "Water", "Candy", "Lava"],
+    "correctAnswer": 1
+  },
+  {
+    "subject": "Stars",
+    "question": "Which planet is called the Red Planet because of its rusty red dust?",
+    "options": ["Venus", "Earth", "Mars", "Neptune"],
+    "correctAnswer": 2
+  },
+  {
+    "subject": "Stars",
+    "question": "What is the giant glowing star at the center of our solar system?",
+    "options": ["The Moon", "The Sun", "Jupiter", "A comet"],
+    "correctAnswer": 1
+  },
+  {
+    "subject": "Stars",
+    "question": "What rocky world travels around planet Earth at night?",
+    "options": ["The Moon", "Saturn", "Pluto", "Mars"],
+    "correctAnswer": 0
+  },
+  {
+    "subject": "Stars",
+    "question": "What are stars in space made of?",
+    "options": ["Ice cubes", "Hot glowing gas", "Green cheese", "Clouds"],
+    "correctAnswer": 1
+  },
+  {
+    "subject": "Math",
+    "question": "If Leif has 3 toy cars and Louie brings 3 more toy cars, how many cars do they have in all?",
+    "options": ["4 cars", "5 cars", "6 cars", "7 cars"],
+    "correctAnswer": 2
+  },
+  {
+    "subject": "Math",
+    "question": "You have 5 shiny stars and give 2 stars to NanoClaw. How many stars are left?",
+    "options": ["2 stars", "3 stars", "4 stars", "7 stars"],
+    "correctAnswer": 1
+  },
+  {
+    "subject": "Math",
+    "question": "Which shape has 3 straight sides and 3 corners?",
+    "options": ["Circle", "Square", "Triangle", "Rectangle"],
+    "correctAnswer": 2
+  },
+  {
+    "subject": "Math",
+    "question": "What comes next in this pattern: Red, Blue, Red, Blue, ___?",
+    "options": ["Green", "Yellow", "Red", "Purple"],
+    "correctAnswer": 2
+  },
+  {
+    "subject": "Phonics",
+    "question": "Which word rhymes with CAT and starts with the 'huh' sound?",
+    "options": ["Dog", "Hat", "Sun", "Car"],
+    "correctAnswer": 1
+  },
+  {
+    "subject": "Phonics",
+    "question": "What sound does the letter B make at the start of BALL?",
+    "options": ["Buh", "Sss", "Mmm", "Kuh"],
+    "correctAnswer": 0
+  },
+  {
+    "subject": "Phonics",
+    "question": "When we blend the sounds KUH - AH - TUH together, what word do we make?",
+    "options": ["Car", "Cup", "Cat", "Cot"],
+    "correctAnswer": 2
+  },
+  {
+    "subject": "Phonics",
+    "question": "Which two letters team up to make the 'shh' sound in SHIP?",
+    "options": ["C and H", "S and H", "T and H", "P and H"],
+    "correctAnswer": 1
+  },
+  {
+    "subject": "Physics",
+    "question": "What invisible force pulls marbles and apples down toward the ground?",
+    "options": ["Gravity", "Magnetism", "Wind", "Sunshine"],
+    "correctAnswer": 0
+  },
+  {
+    "subject": "Physics",
+    "question": "What happens when two surfaces rub together and slow a rolling toy car down?",
+    "options": ["Gravity", "Friction", "Floating", "Echo"],
+    "correctAnswer": 1
+  },
+  {
+    "subject": "Physics",
+    "question": "When you move a wagon closer to yourself, are you using a push or a pull?",
+    "options": ["A push", "A pull", "A bounce", "A spin"],
+    "correctAnswer": 1
+  },
+  {
+    "subject": "Physics",
+    "question": "How does a steeper ramp change a marble's speed?",
+    "options": ["It makes it roll faster", "It stops the marble", "It makes it float up", "It turns it square"],
+    "correctAnswer": 0
+  }
+]

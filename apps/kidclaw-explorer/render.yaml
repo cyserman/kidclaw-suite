@@ -1,0 +1,27 @@
+# Render "Blueprint" deploy config -- https://render.com/docs/blueprint-spec
+#
+# One-time setup:
+#   1. Push this repo to GitHub (already done).
+#   2. In the Render dashboard: New -> Blueprint -> pick this repo/branch.
+#   3. Render reads this file and creates the service below. It will prompt
+#      you for GEMINI_API_KEY (marked sync: false so it's never stored in
+#      git) -- paste your key from https://aistudio.google.com/apikey.
+#   4. Deploy. Render gives you an HTTPS URL -- open it in Chrome on the
+#      tablet and use "Add to Home Screen" to install it.
+#
+# Free tier note: the service spins down after ~15 min idle and takes ~30s
+# to wake back up on the next request -- fine for casual use, just expect a
+# one-time pause the first time it's opened after a while.
+
+services:
+  - type: web
+    name: kidclaw
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GEMINI_API_KEY
+        sync: false

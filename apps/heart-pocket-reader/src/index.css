@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: Georgia, "Playfair Display", Cambria, "Times New Roman", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-night-950: #1a1a52;
+  --color-night-900: #2a2a8f;
+  --color-night-800: #2e2fb3;
+  --color-night-600: #4f4ee8;
+  --color-night-300: #a4b8fc;
+  --color-night-100: #e0e9ff;
+
+  --color-ember-500: #f97316;
+  --color-ember-400: #fb923c;
+  --color-ember-300: #fdba74;
+  --color-ember-100: #ffedd5;
+}
+
+@layer utilities {
+  .glass-warm {
+    background: linear-gradient(145deg, rgba(251, 146, 60, 0.14), rgba(42, 42, 143, 0.35));
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(251, 146, 60, 0.28);
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+
+  .glass-dark {
+    background: rgba(16, 16, 56, 0.6);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  }
+
+  .btn-ember {
+    background: linear-gradient(135deg, #fb923c, #ea580c);
+    color: #ffffff;
+    font-weight: 700;
+    border-radius: 9999px;
+    padding: 0.9rem 1.8rem;
+    box-shadow: 0 0 24px rgba(251, 146, 60, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+  }
+
+  .btn-ember:hover {
+    box-shadow: 0 0 34px rgba(251, 146, 60, 0.55);
+  }
+
+  .btn-ember:active {
+    transform: scale(0.96);
+  }
+}
+
+body {
+  background: radial-gradient(circle at top center, #2a2a8f 0%, #1a1a52 45%, #0c0c2b 100%);
+  color: #f8fafc;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: var(--font-sans);
+}
+
+button,
+[role="button"] {
+  min-width: 64px;
+  min-height: 64px;
+}
+
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float-gentle {
+  animation: float-gentle 6s ease-in-out infinite;
+}

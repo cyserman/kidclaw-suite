@@ -1,0 +1,59 @@
+[
+  {
+    "id": "goodnight-my-brave-boys",
+    "title": "Goodnight, My Brave Boys",
+    "subtitle": "A Bedtime Poem from Daddy",
+    "dedication": "For Leif & Louie",
+    "pages": [
+      {
+        "pageLabel": "Page One",
+        "symbol": "✦ ♥ ✦",
+        "lines": [
+          "Goodnight, my brave boys.",
+          "I love you.",
+          "You are my heart,",
+          "my light,",
+          "and my biggest adventure."
+        ],
+        "spokenText": "Goodnight, my brave boys. I love you. You are my heart, my light, and my biggest adventure."
+      },
+      {
+        "pageLabel": "Page Two",
+        "symbol": "♥ ♥ ♥",
+        "lines": [
+          "Even though they couldn't",
+          "always see each other,",
+          "their love never, ever",
+          "stopped being treasured."
+        ],
+        "spokenText": "Even though they couldn't always see each other, their love never, ever stopped being treasured."
+      },
+      {
+        "pageLabel": "Page Three",
+        "symbol": "☀️ 🌎 🌙",
+        "lines": [
+          "Just as the sun still shines",
+          "for daddies on the other side of our planet",
+          "while we sleep tight—",
+          "Daddy's love, near or far,",
+          "is always for his sons,",
+          "especially when night comes."
+        ],
+        "spokenText": "Just as the sun still shines for daddies on the other side of our planet while we sleep tight, Daddy's love, near or far, is always for his sons, especially when night comes."
+      },
+      {
+        "pageLabel": "The End",
+        "symbol": "💤 ♥ ✨",
+        "lines": [
+          "So after rinsing our toothbrushes",
+          "and stretching out all our yawns,",
+          "we're together always",
+          "in our dreams again —",
+          "The End.",
+          "…at least until the dawn."
+        ],
+        "spokenText": "So after rinsing our toothbrushes and stretching out all our yawns, we're together always in our dreams again. The End. At least until the dawn."
+      }
+    ]
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "word": "Apple",
+    "letter": "A",
+    "phonetic": "AH - pul",
+    "soundRule": "A says 'ah' like at the start of apple!",
+    "rhymes": ["dapple"],
+    "category": "Letter Sounds"
+  },
+  {
+    "word": "Ball",
+    "letter": "B",
+    "phonetic": "BUH - awl",
+    "soundRule": "B says 'buh'. Put your lips together and pop: buh, ball!",
+    "rhymes": ["tall", "wall", "call"],
+    "category": "Letter Sounds"
+  },
+  {
+    "word": "Cat",
+    "letter": "C",
+    "phonetic": "KUH - ah - tuh",
+    "soundRule": "C says 'kuh'. Blend kuh-ah-tuh to make cat!",
+    "rhymes": ["hat", "bat", "mat"],
+    "category": "CVC Blending"
+  },
+  {
+    "word": "Dog",
+    "letter": "D",
+    "phonetic": "DUH - aw - guh",
+    "soundRule": "D says 'duh'. Blend duh-aw-guh to make dog!",
+    "rhymes": ["frog", "log", "fog"],
+    "category": "CVC Blending"
+  },
+  {
+    "word": "Sun",
+    "letter": "S",
+    "phonetic": "SSS - uh - nnn",
+    "soundRule": "S says 'sss' like a friendly snake. Blend sss-uh-nnn to make sun!",
+    "rhymes": ["run", "fun"],
+    "category": "CVC Blending"
+  },
+  {
+    "word": "Ship",
+    "letter": "SH",
+    "phonetic": "SHH - ih - puh",
+    "soundRule": "S and H team up to say 'shh'! Shh-ih-puh makes ship!",
+    "rhymes": ["trip", "flip", "skip"],
+    "category": "Digraphs"
+  },
+  {
+    "word": "Choo-Choo",
+    "letter": "CH",
+    "phonetic": "CHUH - oo",
+    "soundRule": "C and H team up to say 'chuh' like a train: chuh, choo-choo!",
+    "rhymes": ["blue", "zoo"],
+    "category": "Digraphs"
+  },
+  {
+    "word": "Star",
+    "letter": "ST",
+    "phonetic": "STUH - ar",
+    "soundRule": "S and T blend together as 'stuh', and A-R says 'ar' like a pirate!",
+    "rhymes": ["car", "far", "jar"],
+    "category": "Blends"
+  },
+  {
+    "word": "Gravity",
+    "letter": "G",
+    "phonetic": "GRAV - ih - tee",
+    "soundRule": "Nano-Word! Clap three beats: GRAV... IH... TEE. Gravity pulls things down!",
+    "rhymes": ["cavity"],
+    "category": "Nano-Dictionary"
+  },
+  {
+    "word": "Friction",
+    "letter": "F",
+    "phonetic": "FRIK - shun",
+    "soundRule": "Nano-Word! Clap two beats: FRIK... SHUN. Friction slows sliding things down!",
+    "rhymes": ["fiction"],
+    "category": "Nano-Dictionary"
+  },
+  {
+    "word": "Planet",
+    "letter": "PL",
+    "phonetic": "PLAN - it",
+    "soundRule": "Nano-Word! P and L blend to say 'pluh'. Clap two beats: PLAN... IT!",
+    "rhymes": ["granite"],
+    "category": "Nano-Dictionary"
+  },
+  {
+    "word": "Continent",
+    "letter": "C",
+    "phonetic": "KON - tih - nent",
+    "soundRule": "Nano-Word! Clap three beats: KON... TIH... NENT. Huge lands on Earth!",
+    "rhymes": [],
+    "category": "Nano-Dictionary"
+  }
+]
