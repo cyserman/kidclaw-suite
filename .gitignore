@@ -1,9 +1,11 @@
 node_modules/
 dist/
+_site/
 .env
 .env.*
 !.env.example
 _archive/
+apps/playablegenie/
 .DS_Store
 *.log
 *.deb

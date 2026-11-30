@@ -2,32 +2,28 @@
 
 Canonical offline-first educational suite for **Leif and Louie (age 6)**.
 
-## Architecture
+## Active Apps
 
-- **`apps/kidclaw-explorer`** *(Lead App)*: React 19 + TypeScript + Tailwind CSS 4 + Konva + Matter.js PWA.
-  - 100% offline-first with bundled curriculum cards, phonics dictionary, 20-question quiz bank, 3 offline HTML5 mini-games, and Web Audio API synthesized sound effects.
-  - Child-safe UI: `>= 64px` touch targets, no ads, no external child-facing links, no unmoderated text input, and no client-side API keys.
-- **`shared/`**:
-  - `shared/curriculum/`: Bundled `cards.json` (25 discovery cards), `phonics.json`, and `quizzes.json`.
-  - `shared/engine/`: `curriculumEngine.ts` (offline quiz/chat + `localStorage` star progress), `turnFairness.ts` (`LEIF`, `LOUIE`, `TEAM`), and `proxyClient.ts`.
-  - `shared/audio-tts/`: Device Web Speech TTS (`speak`) and Web Audio API SFX (`playSfx`).
-  - `shared/proxy/`: Capped Express proxy for optional cloud Gemini calls.
-- **`apps/heart-pocket-reader`**: Offline-first bedtime story reader (**Secret Heart Pocket**) using the Cozy Storybook (`night` + `ember`) design system, bundled with *Goodnight, My Brave Boys* and device TTS.
-- **`apps/kidatlas`**: Placeholder for offline geography explorer.
-- **`apps/kidclaw-roadtrip`**: Placeholder for offline roadtrip companion.
+- **`apps/kidclaw-explorer`** *(Lead App)*: React 19 + TypeScript + Tailwind CSS 4 + Konva + Matter.js PWA (Phonics, Math, Geography, Stars, Physics, Marble Run, Smash Race, and Mini-Game Arcade).
+- **`apps/kidatlas`**: *Puff's Weather & Map Adventure* — offline-first weather and map explorer PWA.
+- **`apps/recorder-quest`**: *Recorder Quest* — offline-first music-class songbook & sticker chart PWA.
+- **`apps/heart-pocket-reader`**: *Secret Heart Pocket* — offline-first Cozy Storybook bedtime reader (*Goodnight, My Brave Boys*).
+- **`apps/kidclaw-roadtrip`**: Placeholder for Android Auto thin shell (`prompts/03-roadtrip-aa-shell.md`).
 - **`apps/playablegenie`**: **PARKED** — do not develop or merge.
 
-## Development & Verification
+## Shared Modules & Hosting
+
+- **`shared/`**: `curriculum/` (`cards.json`, `phonics.json`, `quizzes.json`), `engine/` (`curriculumEngine.ts`, `turnFairness.ts`, `proxyClient.ts`), `audio-tts/` (Web Speech TTS + Web Audio SFX), and `proxy/` (optional capped Express proxy).
+- **`portal/` & `.github/workflows/deploy-pages.yml`**: GitHub Pages launcher hub that builds and publishes all 4 offline PWAs under one URL.
+- **`prompts/`**: Engineering & kid-mode agent prompts (`KID_MODE_PROMPT.md`, `00`–`04`).
+
+## Verification
 
 ```bash
-cd apps/kidclaw-explorer
-npm run lint   # tsc --noEmit
-npm run build  # vite build -> dist/
+cd apps/kidclaw-explorer && npm run lint && npm run build
+cd apps/heart-pocket-reader && npm run lint && npm run build
 ```
 
-## Platform & Packaging Rules
+## Governance
 
-- Default Android builds must request **no location permission**.
-- Android `AudioFocusRequest` must use `setWillPauseWhenDucked(true)` for Android Auto compatibility.
-- Trip sign-off is: `"When are we going back—that was fun!"`
-- See `AGENTS.md`, `state/TRUTH_SPINE.md`, and `state/BUILD_LEDGER.md` for project governance and verification history.
+- See `AGENTS.md` (symlinked as `CLAUDE.md`), `OVERSEER.md`, `state/TRUTH_SPINE.md`, and `state/BUILD_LEDGER.md`.
