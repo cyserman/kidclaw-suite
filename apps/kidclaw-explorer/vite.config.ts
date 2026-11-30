@@ -9,6 +9,7 @@ export default defineConfig(() => {
   // /api/* routes, which are handled by server/index.ts and hold the key
   // server-side only. See DEVELOPER_HANDOVER.md.
   return {
+    base: './',
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {

@@ -1,0 +1,67 @@
+name: Deploy KidClaw Suite to GitHub Pages
+
+on:
+  push:
+    branches: ["main", "master"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Build KidClaw Explorer
+        working-directory: apps/kidclaw-explorer
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+
+      - name: Build Heart Pocket Reader
+        working-directory: apps/heart-pocket-reader
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+
+      - name: Assemble GitHub Pages Artifact
+        run: |
+          mkdir -p _site/explorer _site/heart-pocket _site/kidatlas _site/recorder-quest
+          cp portal/index.html _site/index.html
+          touch _site/.nojekyll
+          cp -r apps/kidclaw-explorer/dist/* _site/explorer/
+          cp -r apps/heart-pocket-reader/dist/* _site/heart-pocket/
+          cp apps/kidatlas/index.html apps/kidatlas/manifest.json apps/kidatlas/sw.js _site/kidatlas/
+          cp apps/recorder-quest/index.html apps/recorder-quest/manifest.json apps/recorder-quest/sw.js _site/recorder-quest/
+
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

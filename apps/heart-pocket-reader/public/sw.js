@@ -1,5 +1,5 @@
-const CACHE_VERSION = 'heart-pocket-v1';
-const PRECACHE_URLS = ['/', '/index.html', '/manifest.json'];
+const CACHE_VERSION = 'heart-pocket-v2';
+const PRECACHE_URLS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

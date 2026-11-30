@@ -1,0 +1,11 @@
+{
+  "name": "Puff's Weather & Map Adventure",
+  "short_name": "KidAtlas",
+  "description": "Offline weather and map adventure for Leif and Louie.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#8fd8ff",
+  "theme_color": "#8fd8ff"
+}

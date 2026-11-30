@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recorder Quest</title>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#2f63d6">
+<style>
+/* VOICE: warm, playful music-class teacher talking to a 6-year-old
+   IDEA: a music-class songbook with a sticker chart
+   PICTURE: a big recorder whose holes fill in for each note
+   COLOUR and TYPE: cheerful blue band, warm paper, classroom note colours (C red … B pink); Fredoka
+   LAYOUT: tabs, recorder left / controls right, stacks on phones */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff8ec,#17141f);--card:light-dark(#ffffff,#231f2f);--ink:light-dark(#2a2238,#f3eefb);
+--soft:light-dark(#6b5f7d,#b9aecb);--line:light-dark(#eadfcc,#3a3349);
+--band:light-dark(#2f63d6,#2b3f8a);--sun:#ffcf3f;--gold:#f2a900;
+--wood:light-dark(#f0c58a,#d9a768);--woodedge:light-dark(#b9834a,#8a5d33);
+--hole:light-dark(#2a2238,#0e0b14);--open:light-dark(#fffdf8,#f6efe2);
+--nC:#e53935;--nD:#f57c00;--ne:#e8ad00;--nd:#b85400;--nG:#2e9d5a;--nA:#7e57c2;--nB:#e0408a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+button,[role="button"]{min-width:64px;min-height:64px}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Fredoka,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:600;text-wrap:balance}
+.top{background:var(--band);color:#fff;padding:16px max(4vw,14px) 0}
+.toprow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;max-width:1240px;margin:0 auto}
+.pip{width:88px;height:88px;flex:none}
+.pip.talk{animation:bob .45s ease 2}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
+h1{font-size:clamp(26px,4vw,38px);font-weight:700}
+.bubble{margin-top:6px;background:#fff;color:#2a2238;border-radius:18px;padding:9px 16px;font-size:18px;position:relative;display:inline-block;max-width:100%}
+.bubble::before{content:"";position:absolute;left:-9px;top:14px;border:9px solid transparent;border-right-color:#fff;border-left:0}
+.side{display:grid;gap:8px;justify-items:end}
+.chip{background:var(--sun);color:#2a2238;border-radius:30px;padding:6px 16px;font-weight:700;font-size:22px;white-space:nowrap}
+.talkbtn{background:rgba(255,255,255,.16);border:0;border-radius:30px;color:#fff;min-height:44px;padding:0 16px;font-size:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;max-width:1240px;margin:14px auto 0;padding-bottom:14px}
+.tab{min-height:56px;padding:0 22px;border-radius:30px;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:20px;font-weight:600}
+.tab[aria-selected=true]{background:var(--sun);color:#2a2238}
+main{max-width:1240px;margin:0 auto;padding:24px max(4vw,14px) 48px}
+.two{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px;align-items:start}
+.stage{background:var(--card);border:2px solid var(--line);border-radius:28px;padding:18px 10px;display:flex;justify-content:center;position:relative}
+.stage .badge{position:absolute;left:16px;top:16px}
+.rec{height:min(64vh,560px);width:auto;max-width:100%;display:block}
+.rec .slot{fill:var(--hole)}.rec .ring{fill:var(--woodedge)}.rec .shine{fill:#fff;opacity:.3}.rec .shadow{fill:#000;opacity:.12}
+.rec .h{fill:var(--open);stroke:var(--woodedge);stroke-width:3;transition:fill .2s,stroke .2s}
+.rec .h.on{fill:var(--hole);stroke:var(--c,#2a2238);stroke-width:7}
+.rec text{font:500 20px Fredoka,sans-serif;fill:var(--soft)}
+.rec .fl.on{fill:var(--ink);font-weight:700}
+.rec .br,.rec .conn{fill:none;stroke:var(--soft);stroke-width:2.5}.rec .conn{stroke-dasharray:4 5}
+.badge{width:96px;height:96px;border-radius:50%;background:var(--c,var(--soft));color:#fff;display:grid;place-items:center;flex:none;font-weight:700;font-size:56px;line-height:1;text-align:center}
+.badge small{display:block;font-size:16px;font-weight:600}
+.badge.xl{width:124px;height:124px;font-size:76px}
+.dk{color:#2a2238!important}
+.sec-h{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+h3{font-size:19px;color:var(--soft);margin:18px 0 10px;font-weight:500}
+.nrow{display:flex;flex-wrap:wrap;gap:12px}
+.nbtn{display:flex;align-items:center;gap:12px;min-height:76px;padding:8px 20px 8px 8px;border-radius:44px;border:3px solid var(--line);background:var(--card);font-size:18px;color:var(--soft);box-shadow:0 4px 0 var(--line);transition:transform .1s}
+.nbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.nbtn .dot{width:58px;height:58px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:30px;display:grid;place-items:center;line-height:1}
+.nbtn .dot small{font-size:13px;display:block}
+.nbtn.sel{border-color:var(--c);color:var(--ink)}
+.wob{animation:wob .4s}
+@keyframes wob{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.tipbox{margin-top:22px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px 18px;display:grid;gap:12px}
+.tipbox p{margin:0;font-size:21px}
+.breath{color:var(--soft);margin:14px 4px 0}
+.btn{min-height:56px;padding:0 24px;border-radius:32px;border:0;background:var(--band);color:#fff;font-size:20px;font-weight:600;justify-self:start}
+.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.btn.go{background:var(--nG)}
+.btn.big{min-height:88px;font-size:28px;padding:0 36px}
+.btn:disabled{opacity:.45;cursor:default}
+.quizbox{margin-top:22px;background:light-dark(#fff1c2,#3a3020);border-radius:22px;padding:16px 18px;display:grid;gap:10px}
+.quizbox h3{margin:0;color:var(--ink);font-size:22px;font-weight:600}.quizbox p{margin:0}
+.qdots{display:flex;gap:8px;min-height:6px}.qdots span{width:26px;height:26px;border-radius:50%;border:3px solid var(--gold)}.qdots span.on{background:var(--gold)}
+.quiz .stage{border-color:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px}
+.scard{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:16px 18px;display:grid;gap:8px;box-shadow:0 4px 0 var(--line)}
+.scard:hover{border-color:var(--band)}
+.scard .em{font-size:44px;line-height:1}
+.scard b{font-size:22px;font-weight:600}
+.minis{display:flex;flex-wrap:wrap;gap:5px}
+.mini{min-width:30px;height:30px;padding:0 6px;border-radius:15px;background:var(--c);color:#fff;font-size:15px;font-weight:700;display:grid;place-items:center;white-space:nowrap}
+.meta{display:flex;justify-content:space-between;align-items:center;color:var(--soft);font-size:16px}
+.st{color:var(--gold);font-size:24px;letter-spacing:2px;white-space:nowrap}
+.ptop{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-bottom:16px}
+.ptop h2{font-size:clamp(26px,3.4vw,38px);flex:1}
+.track{display:flex;gap:10px;overflow-x:auto;padding:20px 16px 14px;position:relative;background:var(--card);border:2px solid var(--line);border-radius:24px;scrollbar-width:thin}
+.bub{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;padding:4px 2px}
+.pill{height:58px;border-radius:29px;background:var(--c);color:#fff;font-weight:700;font-size:26px;display:flex;align-items:center;justify-content:center;gap:6px;line-height:1;transition:transform .15s,opacity .2s}
+.pill i{font-style:normal;font-size:20px;letter-spacing:3px;opacity:.9}
+.pill .lo{font-size:13px;font-weight:600}
+.ly{font-size:16px;color:var(--soft);white-space:nowrap}
+.bub.now .pill{transform:scale(1.16);box-shadow:0 0 0 4px var(--card),0 0 0 8px var(--c)}
+.bub.now .ly{color:var(--ink);font-weight:600}
+.bub.done .pill{opacity:.4}
+.pmain{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:24px;margin-top:20px;align-items:start}
+.pmain .rec{height:min(56vh,470px)}
+.nowcard{display:grid;gap:18px;align-content:start}
+.nowrow{display:flex;gap:18px;align-items:center}
+.nlyric{font-size:30px;font-weight:600;line-height:1.15}
+.nprog{color:var(--soft)}
+.ntip{font-size:19px}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.seg{display:flex;background:var(--card);border:2px solid var(--line);border-radius:32px;padding:4px}
+.seg button{min-height:46px;padding:0 18px;border:0;border-radius:26px;background:none;font-size:18px}
+.seg button[aria-pressed=true]{background:var(--sun);color:#2a2238;font-weight:600}
+.donecard{background:light-dark(#e6f6ec,#1d3326);border-radius:24px;padding:20px;display:grid;gap:12px}
+.donecard .st{font-size:46px}.donecard p{margin:0;font-size:21px}
+.sum{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;margin-bottom:18px}
+.sum .big{font-size:clamp(40px,6vw,56px);font-weight:700;color:var(--gold);white-space:nowrap}
+.sum .big small{font-size:22px;color:var(--soft);font-weight:500}
+.sum p{margin:0;font-size:19px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:14px}
+.stk{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:16px 10px;display:grid;justify-items:center;gap:6px;text-align:center}
+.stk .em{font-size:58px;line-height:1.1;width:92px;height:92px;border-radius:50%;background:light-dark(#fff1c2,#3a3020);display:grid;place-items:center}
+.stk.locked .em{filter:grayscale(1);opacity:.35}
+.stk b{font-weight:600}.stk small{color:var(--soft);font-size:14px}
+.gu{max-width:760px}
+.gu h3{color:var(--ink);font-size:22px;font-weight:600;margin:26px 0 8px}
+.gu ul{padding-left:22px;margin:0}.gu li{margin:6px 0}
+.ftable{border-collapse:collapse;margin-top:6px;width:100%}
+.ftable td,.ftable th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.confetti i{position:absolute;top:-24px;width:12px;height:16px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(var(--x),110vh) rotate(800deg)}}
+@media (prefers-reduced-motion:reduce){.pip.talk,.wob{animation:none}.pill,.rec .h{transition:none}}
+@media (max-width:760px){
+ .two,.pmain{grid-template-columns:minmax(0,1fr)}
+ .rec{height:min(50vh,440px)}.pmain .rec{height:min(42vh,360px)}
+ .nowcard{order:-1}
+ .pip{width:64px;height:64px}.bubble{font-size:16px}
+ .tab{flex:1 1 40%;font-size:18px;padding:0 12px}
+ .badge.xl{width:96px;height:96px;font-size:58px}.nlyric{font-size:24px}
+ .btn.big{flex:1 1 100%}
+}
+@media (max-width:460px){.toprow{grid-template-columns:auto minmax(0,1fr)}.side{grid-column:1/-1;grid-auto-flow:column;justify-content:start}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="toprow">
+    <svg id="pip" class="pip" viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M46 20 Q50 8 58 14 Q52 16 54 24Z" fill="#f2b705"/>
+      <ellipse cx="50" cy="58" rx="34" ry="32" fill="#ffcf3f"/>
+      <ellipse cx="50" cy="70" rx="21" ry="16" fill="#fff1b8"/>
+      <ellipse cx="22" cy="62" rx="9" ry="16" fill="#f2b705" transform="rotate(18 22 62)"/>
+      <circle cx="39" cy="48" r="6.5" fill="#2a2238"/><circle cx="62" cy="48" r="6.5" fill="#2a2238"/>
+      <circle cx="41" cy="46" r="2.2" fill="#fff"/><circle cx="64" cy="46" r="2.2" fill="#fff"/>
+      <path d="M45 56 L62 59 L45 64 Z" fill="#f57c00"/>
+      <circle cx="30" cy="58" r="4" fill="#ff9aa8" opacity=".7"/><circle cx="71" cy="58" r="4" fill="#ff9aa8" opacity=".7"/>
+      <path d="M82 18 v16 a5 4 0 1 1 -3 -4 v-14 l10 3 v4z" fill="#fff"/>
+    </svg>
+    <div>
+      <h1>Recorder Quest</h1>
+      <div class="bubble" id="bubble" aria-live="polite">Hi! I'm Pip. Let's learn the recorder! Tap a note to see where your fingers go.</div>
+    </div>
+    <div class="side">
+      <div class="chip" aria-label="Total stars">★ <span id="starCount">0</span></div>
+      <button class="talkbtn" id="talkBtn" aria-pressed="true">Pip talks: on</button>
+    </div>
+  </div>
+  <nav class="tabs" aria-label="Sections">
+    <button class="tab" data-v="notes" aria-selected="true">Notes</button>
+    <button class="tab" data-v="songs" aria-selected="false">Songs</button>
+    <button class="tab" data-v="stars" aria-selected="false">My stars</button>
+    <button class="tab" data-v="grownups" aria-selected="false">Grown-ups</button>
+  </nav>
+</header>
+
+<main>
+  <section class="view" id="notes">
+    <div class="two" id="notesWrap">
+      <div class="stage" id="nStage"><div class="badge" id="nBadge"></div></div>
+      <div>
+        <h2 class="sec-h">Tap a note</h2>
+        <div id="noteGroups"></div>
+        <div class="tipbox"><p id="nTip"></p><button class="btn alt" id="sayBtn">Hear it again</button></div>
+        <p class="breath">Blow softly, like warm air fogging a window. Say “doo” to start each note.</p>
+        <div class="quizbox">
+          <h3>Finger Quiz</h3>
+          <p>Pip shows the holes. You name the note. Get 5 right to win the owl sticker!</p>
+          <div class="qdots" id="quizDots"></div>
+          <button class="btn" id="quizBtn">Start Finger Quiz</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="songs" hidden>
+    <div id="songList">
+      <h2 class="sec-h">Pick a song</h2>
+      <div class="cards" id="cards"></div>
+    </div>
+    <div id="player" hidden>
+      <div class="ptop">
+        <button class="btn alt" id="backSongs">← All songs</button>
+        <h2 id="pTitle"></h2>
+        <span class="st" id="pStars"></span>
+      </div>
+      <div class="track" id="track"></div>
+      <div class="pmain">
+        <div class="stage" id="pStage"></div>
+        <div class="nowcard">
+          <div class="nowrow">
+            <div class="badge xl" id="pBadge"></div>
+            <div><div class="nlyric" id="pLyric"></div><div class="nprog" id="pProg"></div></div>
+          </div>
+          <div class="ntip" id="pTip"></div>
+          <div class="ctrl" id="idleCtrl">
+            <button class="btn" id="listenBtn">&#9654;&#xFE0E; Listen</button>
+            <button class="btn go" id="turnBtn">My turn</button>
+            <div class="seg" role="group" aria-label="Listening speed">
+              <button data-sp="slow" aria-pressed="true">Slow</button>
+              <button data-sp="fast" aria-pressed="false">Faster</button>
+            </div>
+          </div>
+          <div class="ctrl" id="turnCtrl" hidden>
+            <button class="btn big go" id="nextBtn">Next note →</button>
+            <button class="btn alt" id="hearBtn">Hear this note</button>
+            <button class="btn alt" id="prevBtn">← Back one</button>
+            <button class="btn alt" id="stopTurn">Stop</button>
+          </div>
+          <div class="donecard" id="doneCard" hidden>
+            <div class="st" id="doneStars"></div>
+            <p id="doneMsg"></p>
+            <div class="ctrl"><button class="btn go" id="againBtn">Play again</button><button class="btn alt" id="nextSong">Next song →</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="stars" hidden>
+    <h2 class="sec-h">My sticker chart</h2>
+    <div id="starsBody"></div>
+  </section>
+
+  <section class="view gu" id="grownups" hidden>
+    <h2 class="sec-h">For grown-ups</h2>
+    <p>Recorder Quest teaches seven notes and eight songs, easiest first. Each note shows a fingering diagram, plays the real pitch, and Pip reads the instructions aloud, so your child doesn't need to read.</p>
+    <h3>Which recorder this fits</h3>
+    <ul>
+      <li>A <b>soprano (descant)</b> recorder, the usual school one. Baroque and German models both work: none of these songs uses F, the only note where their fingerings differ.</li>
+      <li>An alto recorder uses the same hand shapes for different notes, so the letters here won't match it.</li>
+    </ul>
+    <h3>Getting a clean sound</h3>
+    <ul>
+      <li>Left hand on top, left thumb on the back hole. Right hand below.</li>
+      <li>Cover holes with the flat pads of the fingers, not the tips. A squeak almost always means a hole isn't fully sealed, or he's blowing too hard.</li>
+      <li>Gentle, warm breath. Low E and low D need the softest breath of all; high D is the only note with the thumb off.</li>
+      <li>Start each note with a soft “doo” on the tongue. It separates repeated notes, like the three B's in “bee bee buzz.”</li>
+    </ul>
+    <h3>How the page works</h3>
+    <ul>
+      <li><b>Listen</b> plays the song while the holes change, so he can watch and play along.</li>
+      <li><b>My turn</b> goes one note at a time. He plays the note, then taps <b>Next note</b>, at his own speed. Long pills with dots mean “hold it”: one dot per extra beat.</li>
+      <li>Every finished “My turn” earns a star, up to 3 per song. The first star wins that song's sticker. Repeating songs is how he gets better, and the stars reward that.</li>
+      <li>The page can't hear him play (the browser doesn't give it the microphone), so you're the ears. Cheer the clean notes.</li>
+      <li>Short sessions work best: 5–10 minutes, stopping while it's still fun.</li>
+      <li>Stars are saved in this browser on this device only.</li>
+    </ul>
+    <h3>Fingering chart</h3>
+    <table class="ftable"><thead><tr><th>Note</th><th>Cover</th></tr></thead><tbody id="ftable"></tbody></table>
+    <h3>Start over</h3>
+    <p><button class="btn alt" id="resetBtn">Erase all stars</button></p>
+  </section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* fingering: [thumb, hole1 … hole7], 1 = covered. Soprano recorder, sounding pitch */
+const NOTES={
+ B:{l:'B',freq:987.77,f:[1,1,0,0,0,0,0,0],c:'var(--nB)',tip:'thumb + 1',cover:'Thumb, hole 1',say:'B. Put your left thumb on the back hole, and your pointer finger on the top hole.'},
+ A:{l:'A',freq:880,f:[1,1,1,0,0,0,0,0],c:'var(--nA)',tip:'thumb + 2',cover:'Thumb, holes 1–2',say:'A. Thumb on the back hole. Pointer and middle finger on the top two holes.'},
+ G:{l:'G',freq:783.99,f:[1,1,1,1,0,0,0,0],c:'var(--nG)',tip:'thumb + 3',cover:'Thumb, holes 1–3',say:'G. Thumb on the back hole. Cover the top three holes with your left hand.'},
+ C:{l:'C',freq:1046.5,f:[1,0,1,0,0,0,0,0],c:'var(--nC)',tip:'skip hole 1',cover:'Thumb, hole 2 only',say:'C. Thumb on the back hole, and only your middle finger on hole two. Lift your pointer up!'},
+ D:{l:'D',freq:1174.66,f:[0,0,1,0,0,0,0,0],c:'var(--nD)',tip:'no thumb!',cover:'Hole 2 only, thumb off',say:'High D. Lift your thumb off the back! Only your middle finger on hole two.'},
+ e:{l:'E',sub:'low',freq:659.26,f:[1,1,1,1,1,1,0,0],c:'var(--ne)',dk:1,tip:'thumb + 5',cover:'Thumb, holes 1–5',say:'Low E. Thumb on the back, all three left hand fingers, and your right hand pointer and middle finger. Blow very gently.'},
+ d:{l:'D',sub:'low',freq:587.33,f:[1,1,1,1,1,1,1,0],c:'var(--nd)',tip:'thumb + 6',cover:'Thumb, holes 1–6',say:'Low D. Cover every hole except the very bottom one. Blow super gently, like a sleepy breath.'}
+};
+const ORDER=['d','e','G','A','B','C','D'];
+const label=k=>(NOTES[k].sub?NOTES[k].sub+' ':'')+NOTES[k].l;
+
+/* note+beats, e.g. G.5 = half a beat, B4 = four beats */
+const SONGS=[
+ {id:'bee',title:'Busy Bee',st:'🐝',lvl:1,notes:'B1 B1 B2 B1 B1 B2 B1 B1 B1 B1 B4',ly:"Bee bee buzz, bee bee buzz, fly- ing to the flow'rs!"},
+ {id:'seesaw',title:'See-Saw',st:'🎈',lvl:1,notes:'B1 B1 A2 B1 B1 A2 B1 A1 B1 A1 B4',ly:'Up up down, up up down, up down up down UP!'},
+ {id:'buns',title:'Hot Cross Buns',st:'🥐',lvl:1,notes:'B1 A1 G2 B1 A1 G2 G.5 G.5 G.5 G.5 A.5 A.5 A.5 A.5 B1 A1 G2',ly:'Hot cross buns, hot cross buns, one a pen- ny, two a pen- ny, hot cross buns!'},
+ {id:'moon',title:'Au Clair de la Lune',st:'🌙',lvl:2,notes:'G1 G1 G1 A1 B2 A2 G1 B1 A1 A1 G4 G1 G1 G1 A1 B2 A2 G1 B1 A1 A1 G4',ly:'Au clair de la lu- ne, mon a- mi Pier- rot, Prê- te- moi ta plu- me pour é- crire un mot.'},
+ {id:'mary',title:'Mary Had a Little Lamb',st:'🐑',lvl:2,notes:'B1 A1 G1 A1 B1 B1 B2 A1 A1 A2 B1 D1 D2 B1 A1 G1 A1 B1 B1 B1 B1 A1 A1 B1 A1 G4',ly:'Ma- ry had a lit- tle lamb, lit- tle lamb, lit- tle lamb, Ma- ry had a lit- tle lamb, its fleece was white as snow.'},
+ {id:'jingle',title:'Jingle Bells',st:'🔔',lvl:2,notes:'B1 B1 B2 B1 B1 B2 B1 D1 G1.5 A.5 B4 C1 C1 C1.5 C.5 C1 B1 B1 B.5 B.5 B1 A1 A1 B1 A2 D2 B1 B1 B2 B1 B1 B2 B1 D1 G1.5 A.5 B4 C1 C1 C1.5 C.5 C1 B1 B1 B.5 B.5 D1 D1 C1 A1 G4',ly:'Jin- gle bells, jin- gle bells, jin- gle all the way! Oh what fun it is to ride in a one horse o- pen sleigh, hey! Jin- gle bells, jin- gle bells, jin- gle all the way! Oh what fun it is to ride in a one horse o- pen sleigh!'},
+ {id:'ode',title:'Ode to Joy',st:'🌈',lvl:3,notes:'B1 B1 C1 D1 D1 C1 B1 A1 G1 G1 A1 B1 B1.5 A.5 A2 B1 B1 C1 D1 D1 C1 B1 A1 G1 G1 A1 B1 A1.5 G.5 G2',ly:null},
+ {id:'farm',title:'Old MacDonald',st:'🐄',lvl:3,notes:'G1 G1 G1 d1 e1 e1 d2 B1 B1 A1 A1 G3 d1 G1 G1 G1 d1 e1 e1 d2 B1 B1 A1 A1 G3',ly:'Old Mac- Don- ald had a farm, E- I- E- I- O! And on his farm he had a cow, E- I- E- I- O!'}
+];
+const parse=s=>s.trim().split(/\s+/).map(t=>({k:t[0],d:parseFloat(t.slice(1))}));
+const LVL=['','Level 1','Level 2','Level 3'];
+
+/* ---------- saved progress ---------- */
+const KEY='recorderQuest.v1';
+const fresh=()=>({stars:{},quiz:0,days:[],talk:true,speed:'slow'});
+let S=fresh();
+try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&typeof r==='object')S=Object.assign(S,r)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const markDay=()=>{const t=today();if(!S.days.includes(t))S.days.push(t)};
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const total=()=>Object.values(S.stars).reduce((a,b)=>a+b,0);
+
+/* ---------- sound ---------- */
+let AC=null,MASTER=null,NOISE=null;
+function ac(){
+  if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;
+    AC=new C();MASTER=AC.createGain();MASTER.gain.value=.8;const comp=AC.createDynamicsCompressor();MASTER.connect(comp);comp.connect(AC.destination);
+    NOISE=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=NOISE.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+  if(AC.state==='suspended')AC.resume();return AC}
+function tone(freq,dur,when,vol=1){
+  const c=ac();if(!c)return{stop(){}};
+  const t=Math.max(when||0,c.currentTime),a=Math.min(.03,dur*.3),hold=t+Math.max(dur-.03,a+.02);
+  const g=c.createGain(),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=Math.min(freq*5,16000);g.connect(lp);lp.connect(MASTER);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.24*vol,t+a);g.gain.setTargetAtTime(.18*vol,t+a,.05);g.gain.setTargetAtTime(0,hold,.025);
+  const nodes=[];
+  [[1,1],[2,.16],[3,.05]].forEach(([h,amp])=>{const o=c.createOscillator();o.type='sine';o.frequency.value=freq*h;const og=c.createGain();og.gain.value=amp;o.connect(og);og.connect(g);o.start(t);o.stop(hold+.2);nodes.push(o)});
+  const ns=c.createBufferSource();ns.buffer=NOISE;ns.loop=true;const bp=c.createBiquadFilter();bp.type='bandpass';bp.frequency.value=freq*1.5;bp.Q.value=.8;
+  const ng=c.createGain();ng.gain.setValueAtTime(.09,t);ng.gain.setTargetAtTime(.015,t+.01,.03);ng.gain.setTargetAtTime(0,hold,.02);
+  ns.connect(bp);bp.connect(ng);ng.connect(g);ns.start(t);ns.stop(hold+.2);nodes.push(ns);
+  return{stop(){const n=c.currentTime;try{g.gain.cancelScheduledValues(n);g.gain.setTargetAtTime(0,n,.01)}catch(e){}nodes.forEach(o=>{try{o.stop(n+.05)}catch(e){}})}}}
+function chime(){const c=ac();if(!c)return;const t=c.currentTime+.05;[783.99,987.77,1174.66,1567.98].forEach((f,i)=>tone(f,.16,t+i*.09,.8))}
+function boop(){const c=ac();if(!c)return;tone(392,.2,0,.6);tone(330,.3,c.currentTime+.18,.6)}
+
+/* ---------- Pip ---------- */
+function speak(text){if(!S.talk)return;try{const ss=window.speechSynthesis;if(!ss)return;ss.cancel();const u=new SpeechSynthesisUtterance(text);u.rate=.92;u.pitch=1.15;u.lang='en-US';ss.speak(u)}catch(e){}}
+function say(text,talk=true){$('#bubble').textContent=text;const p=$('#pip');p.classList.remove('talk');p.getBoundingClientRect();p.classList.add('talk');if(talk)speak(text)}
+
+/* ---------- recorder drawing ---------- */
+const FING=['thumb','pointer','middle','ring','pointer','middle','ring','pinky'];
+function recorderSVG(u){
+  const HY=[190,240,290,362,412,462,516],HX=[170,170,170,170,170,170,177];
+  let h=`<svg class="rec" viewBox="0 0 340 640" role="img" aria-label="Recorder showing which holes to cover">
+  <defs><linearGradient id="w${u}" x1="0" x2="1"><stop offset="0" style="stop-color:var(--woodedge)"/><stop offset=".3" style="stop-color:var(--wood)"/><stop offset=".72" style="stop-color:var(--wood)"/><stop offset="1" style="stop-color:var(--woodedge)"/></linearGradient></defs>
+  <ellipse class="shadow" cx="170" cy="628" rx="62" ry="8"/>
+  <rect x="138" y="22" width="64" height="124" rx="28" fill="url(#w${u})"/>
+  <rect x="145" y="148" width="50" height="400" fill="url(#w${u})"/>
+  <path d="M145 546 L195 546 L207 610 Q170 624 133 610 Z" fill="url(#w${u})"/>
+  <rect class="ring" x="136" y="138" width="68" height="14" rx="6"/><rect class="ring" x="141" y="538" width="58" height="12" rx="5"/>
+  <rect class="slot" x="156" y="25" width="28" height="5" rx="2"/><rect class="slot" x="156" y="94" width="28" height="16" rx="3"/>
+  <rect class="shine" x="152" y="34" width="5" height="572" rx="2.5"/>
+  <line class="conn" x1="112" y1="190" x2="145" y2="190"/>
+  <circle class="h" data-h="0" cx="92" cy="190" r="18"/>
+  <text x="92" y="160" text-anchor="middle">back</text><text class="fl" data-l="0" x="92" y="234" text-anchor="middle">thumb</text>`;
+  HY.forEach((y,i)=>{h+=`<circle class="h" data-h="${i+1}" cx="${HX[i]}" cy="${y}" r="16"/><text class="fl" data-l="${i+1}" x="214" y="${y+7}">${FING[i+1]}</text>`});
+  h+=`<path class="br" d="M296 170 h8 v140 h-8"/><text transform="translate(322 240) rotate(90)" text-anchor="middle">left hand</text>
+  <path class="br" d="M296 342 h8 v196 h-8"/><text transform="translate(322 440) rotate(90)" text-anchor="middle">right hand</text></svg>`;
+  return h}
+function setFingers(svg,k){
+  const f=k?NOTES[k].f:[0,0,0,0,0,0,0,0];
+  svg.style.setProperty('--c',k?NOTES[k].c:'var(--ink)');
+  svg.querySelectorAll('[data-h]').forEach(c=>c.classList.toggle('on',!!f[c.dataset.h]));
+  svg.querySelectorAll('[data-l]').forEach(t=>t.classList.toggle('on',!!f[t.dataset.l]))}
+function badge(el,k){
+  const n=k&&NOTES[k];el.style.setProperty('--c',n?n.c:'var(--soft)');el.classList.toggle('dk',!!(n&&n.dk));
+  el.innerHTML=n?`<span>${n.l}${n.sub?`<small>${n.sub}</small>`:''}</span>`:'<span>?</span>'}
+
+$('#nStage').insertAdjacentHTML('beforeend',recorderSVG('n'));
+$('#pStage').innerHTML=recorderSVG('p');
+const recN=$('#nStage .rec'),recP=$('#pStage .rec');
+
+/* ---------- notes view ---------- */
+const GROUPS=[['First notes',['B','A','G']],['Next notes',['C','D']],['Low notes (tricky!)',['e','d']]];
+$('#noteGroups').innerHTML=GROUPS.map(([t,ks])=>`<h3>${t}</h3><div class="nrow">${ks.map(k=>{const n=NOTES[k];
+  return `<button class="nbtn" data-k="${k}" style="--c:${n.c}" aria-label="${label(k)}"><span class="dot${n.dk?' dk':''}"><span>${n.l}${n.sub?`<small>${n.sub}</small>`:''}</span></span>${n.tip}</button>`}).join('')}</div>`).join('');
+$('#ftable').innerHTML=ORDER.slice().reverse().map(k=>`<tr><td><b>${label(k)}</b></td><td>${NOTES[k].cover}</td></tr>`).join('');
+let cur='B',Q=null;
+function showNote(k,silent){
+  cur=k;setFingers(recN,k);badge($('#nBadge'),k);
+  $$('.nbtn').forEach(b=>b.classList.toggle('sel',b.dataset.k===k));
+  $('#nTip').textContent=NOTES[k].say;
+  if(!silent){tone(NOTES[k].freq,.9);say(NOTES[k].say)}}
+function quizDots(){$('#quizDots').innerHTML=Q?Array.from({length:5},(_,i)=>`<span class="${i<Q.r?'on':''}"></span>`).join(''):''}
+function newQ(talk){
+  const pool=['B','A','G','C','D'].filter(k=>k!==Q.last);
+  Q.ans=Q.last=pool[Math.floor(Math.random()*pool.length)];
+  setFingers(recN,Q.ans);badge($('#nBadge'),null);$$('.nbtn').forEach(b=>b.classList.remove('sel'));
+  $('#nTip').textContent='Look at the holes. Which note is it? Tap the letter!';
+  say('Which note is this? Tap the right letter!',talk)}
+function startQuiz(){Q={r:0,ans:null,last:null,wait:false};$('#quizBtn').textContent='Stop quiz';$('#notesWrap').classList.add('quiz');quizDots();newQ(true)}
+function endQuiz(){Q=null;$('#quizBtn').textContent='Start Finger Quiz';$('#notesWrap').classList.remove('quiz');quizDots();showNote(cur,true)}
+function answer(k,btn){
+  if(k===Q.ans){
+    Q.r++;quizDots();badge($('#nBadge'),k);btn.classList.add('sel');tone(NOTES[k].freq,.45);setTimeout(chime,380);
+    if(Q.r>=5){S.quiz=(S.quiz||0)+1;markDay();save();confetti();say('Five right! You won the Finger Quiz owl sticker!');setTimeout(endQuiz,1600);Q.wait=true;return}
+    say(`Yes! That's ${label(k)}!`);Q.wait=true;
+    setTimeout(()=>{if(Q){Q.wait=false;newQ(false)}},1500);
+  }else{boop();btn.classList.remove('wob');btn.getBoundingClientRect();btn.classList.add('wob');say('Not that one. Look at the holes again!')}}
+$('#noteGroups').addEventListener('click',e=>{const b=e.target.closest('.nbtn');if(!b)return;
+  if(Q){if(!Q.wait)answer(b.dataset.k,b)}else showNote(b.dataset.k)});
+$('#sayBtn').addEventListener('click',()=>{if(Q){speak('Which note is this? Tap the right letter!');return}tone(NOTES[cur].freq,.9);say(NOTES[cur].say)});
+$('#quizBtn').addEventListener('click',()=>Q?endQuiz():startQuiz());
+
+/* ---------- songs ---------- */
+function renderCards(){
+  $('#cards').innerHTML=SONGS.map((s,i)=>{const n=S.stars[s.id]||0,ks=ORDER.filter(k=>s.notes.split(' ').some(t=>t[0]===k));
+    return `<button class="scard" data-i="${i}"><span class="em">${s.st}</span><b>${s.title}</b>
+    <span class="minis">${ks.map(k=>`<span class="mini${NOTES[k].dk?' dk':''}" style="--c:${NOTES[k].c}">${label(k)}</span>`).join('')}</span>
+    <span class="meta"><span>${LVL[s.lvl]}</span><span class="st" aria-label="${n} of 3 stars">${starStr(n)}</span></span></button>`}).join('')}
+$('#cards').addEventListener('click',e=>{const c=e.target.closest('.scard');if(c)openSong(+c.dataset.i)});
+
+const P={song:null,idx:0,notes:[],ly:[],i:0,mode:'idle'};
+let timers=[],voices=[];
+function openSong(idx){
+  stopListen();const s=SONGS[idx];Object.assign(P,{song:s,idx,notes:parse(s.notes),ly:s.ly?s.ly.split(' '):[],i:0});
+  $('#track').innerHTML=P.notes.map((n,i)=>{const N=NOTES[n.k],w=n.d<1?44:Math.round(56+(n.d-1)*42),
+    dots=n.d>=2?`<i>${'•'.repeat(Math.round(n.d)-1)}</i>`:'';
+    return `<button class="bub" data-i="${i}" style="--c:${N.c}" aria-label="${label(n.k)}"><span class="pill${N.dk?' dk':''}" style="width:${w}px">${N.sub?`<span>${N.l}<br><span class="lo">low</span></span>`:N.l}${dots}</span>${P.ly.length?`<span class="ly">${P.ly[i]||'&nbsp;'}</span>`:''}</button>`}).join('');
+  $('#pTitle').textContent=s.title;$('#pStars').textContent=starStr(S.stars[s.id]||0);
+  $('#songList').hidden=true;$('#player').hidden=false;
+  setMode('idle');setNow(0);$('#track').scrollLeft=0;window.scrollTo({top:0});
+  say(`${s.title}! Tap Listen to hear it. Then tap My turn to play it.`)}
+function closeSong(){stopListen();P.song=null;$('#player').hidden=true;$('#songList').hidden=false;renderCards()}
+function setNow(i){
+  P.i=i;const bubs=$('#track').children;
+  for(let j=0;j<bubs.length;j++){bubs[j].classList.toggle('now',j===i);bubs[j].classList.toggle('done',j<i)}
+  const n=P.notes[i];setFingers(recP,n.k);badge($('#pBadge'),n.k);
+  $('#pLyric').textContent=P.ly[i]?P.ly[i].replace(/[-,.!?]+$/,''):label(n.k);
+  const beats=n.d>=2?` Hold it for ${n.d} beats.`:n.d<1?' Quick note!':'';
+  $('#pProg').textContent=`Note ${i+1} of ${P.notes.length}`;
+  $('#pTip').textContent=NOTES[n.k].say.replace(/^[^.]*\.\s*/,'')+beats;
+  const tr=$('#track'),b=bubs[i];tr.scrollTo({left:b.offsetLeft-tr.clientWidth/2+b.offsetWidth/2,behavior:RM?'auto':'smooth'})}
+function setMode(m){
+  P.mode=m;$('#idleCtrl').hidden=m==='turn'||m==='done';$('#turnCtrl').hidden=m!=='turn';$('#doneCard').hidden=m!=='done';
+  $('#listenBtn').innerHTML=m==='listen'?'&#9632;&#xFE0E; Stop':'&#9654;&#xFE0E; Listen'}
+function listen(){
+  if(P.mode==='listen'){stopListen();return}
+  const c=ac(),base=c?c.currentTime:0,beat=60/(S.speed==='fast'?96:66);let off=.3;
+  setMode('listen');say('Listen, and watch the holes change!',false);
+  P.notes.forEach((n,i)=>{const d=n.d*beat;voices.push(tone(NOTES[n.k].freq,d*.86,base+off));timers.push(setTimeout(()=>setNow(i),off*1000));off+=d});
+  timers.push(setTimeout(()=>{stopListen();setNow(0);say('Now you try! Tap My turn.')},off*1000+300))}
+function stopListen(){timers.forEach(clearTimeout);timers=[];voices.forEach(v=>v.stop());voices=[];if(P.mode==='listen')setMode('idle')}
+function myTurn(){stopListen();setMode('turn');setNow(0);say('Your turn! Play the note, then tap Next note.');$('#nextBtn').focus({preventScroll:true})}
+function next(){if(P.mode!=='turn')return;if(P.i>=P.notes.length-1){finish();return}setNow(P.i+1)}
+function prev(){if(P.mode==='turn'&&P.i>0)setNow(P.i-1)}
+function finish(){
+  const s=P.song,before=S.stars[s.id]||0,now=Math.min(3,before+1);
+  S.stars[s.id]=now;markDay();save();updStars();setMode('done');
+  [...$('#track').children].forEach(b=>{b.classList.remove('now');b.classList.add('done')});
+  $('#doneStars').textContent=starStr(now);$('#pStars').textContent=starStr(now);
+  const msg=before>=3?`You played ${s.title} again! You have all 3 stars. You're a pro!`
+    :`Hooray! You played ${s.title}! That's star number ${now}.`+(now===1?' You won the sticker too!':now===3?' All 3 stars!':'');
+  $('#doneMsg').textContent=msg;chime();confetti();say(msg);
+  $('#doneCard').scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})}
+$('#listenBtn').addEventListener('click',listen);
+$('#turnBtn').addEventListener('click',myTurn);
+$('#nextBtn').addEventListener('click',next);
+$('#prevBtn').addEventListener('click',prev);
+$('#hearBtn').addEventListener('click',()=>tone(NOTES[P.notes[P.i].k].freq,.8));
+$('#stopTurn').addEventListener('click',()=>{setMode('idle');setNow(0)});
+$('#againBtn').addEventListener('click',myTurn);
+$('#nextSong').addEventListener('click',()=>openSong((P.idx+1)%SONGS.length));
+$('#backSongs').addEventListener('click',closeSong);
+$('#track').addEventListener('click',e=>{const b=e.target.closest('.bub');if(!b||P.mode==='listen'||P.mode==='done')return;const i=+b.dataset.i;setNow(i);tone(NOTES[P.notes[i].k].freq,.6)});
+$$('.seg button').forEach(b=>b.addEventListener('click',()=>{S.speed=b.dataset.sp;save();segUpd()}));
+function segUpd(){$$('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sp===S.speed))}
+document.addEventListener('keydown',e=>{if($('#player').hidden||P.mode!=='turn')return;
+  if(e.key==='ArrowRight'){e.preventDefault();next()}else if(e.key==='ArrowLeft'){e.preventDefault();prev()}});
+
+/* ---------- stars ---------- */
+function updStars(){$('#starCount').textContent=total()}
+function renderStars(){
+  const max=SONGS.length*3,t=total();
+  $('#starsBody').innerHTML=`<div class="sum"><div class="big">★ ${t} <small>of ${max}</small></div>
+  <p>Practice days: <b>${S.days.length}</b>${S.days.includes(today())?' · You practiced today!':''}</p></div>
+  <div class="sgrid">${SONGS.map(s=>{const n=S.stars[s.id]||0;return `<div class="stk${n?'':' locked'}"><div class="em">${s.st}</div><b>${s.title}</b><span class="st">${starStr(n)}</span>${n?'':'<small>Play it to win!</small>'}</div>`}).join('')}
+  <div class="stk${S.quiz?'':' locked'}"><div class="em">🦉</div><b>Finger Quiz</b><small>${S.quiz?`Won ${S.quiz} time${S.quiz>1?'s':''}`:'Win the quiz!'}</small></div></div>`}
+
+/* ---------- confetti ---------- */
+function confetti(){
+  if(RM)return;const box=document.createElement('div');box.className='confetti';
+  const cols=['#e53935','#f57c00','#ffcf3f','#2e9d5a','#7e57c2','#e0408a','#2f63d6'];
+  for(let i=0;i<44;i++){const p=document.createElement('i');p.style.left=Math.random()*100+'%';p.style.background=cols[i%cols.length];
+    p.style.animationDuration=(1.6+Math.random()*1.2)+'s';p.style.animationDelay=(Math.random()*.4)+'s';p.style.setProperty('--x',(Math.random()*160-80)+'px');box.appendChild(p)}
+  document.body.appendChild(box);setTimeout(()=>box.remove(),3400)}
+
+/* ---------- tabs, voice, reset ---------- */
+const INTRO={notes:'Tap a note to see where your fingers go.',songs:'Pick a song! Start with Busy Bee.',stars:null,grownups:null};
+function show(v,talk=true){
+  $$('.view').forEach(s=>s.hidden=s.id!==v);$$('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+  if(v!=='songs')stopListen();if(v!=='notes'&&Q)endQuiz();
+  if(v==='stars'){renderStars();const t=total();say(t?`You have ${t} star${t>1?'s':''}! Keep playing to fill your chart.`:'Play songs to win stickers and stars!',talk)}
+  else if(v==='grownups')say('This part is for grown-ups.',false);
+  else if(v==='songs'&&P.song)say(`${P.song.title}! Tap Listen or My turn.`,talk);
+  else say(INTRO[v],talk)}
+$$('.tab').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
+function talkUpd(){$('#talkBtn').textContent='Pip talks: '+(S.talk?'on':'off');$('#talkBtn').setAttribute('aria-pressed',S.talk)}
+$('#talkBtn').addEventListener('click',()=>{S.talk=!S.talk;save();talkUpd();if(!S.talk){try{speechSynthesis.cancel()}catch(e){}}else speak('Hi! I can talk now.')});
+let armed=null;
+$('#resetBtn').addEventListener('click',()=>{const b=$('#resetBtn');
+  if(!armed){b.textContent='Tap again to erase everything';armed=setTimeout(()=>{armed=null;b.textContent='Erase all stars'},4000);return}
+  clearTimeout(armed);armed=null;const keep={talk:S.talk,speed:S.speed};S=Object.assign(fresh(),keep);save();updStars();renderCards();b.textContent='All stars erased'});
+
+renderCards();updStars();talkUpd();segUpd();showNote('B',true);
+}
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>

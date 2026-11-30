@@ -1,0 +1,11 @@
+{
+  "name": "Recorder Quest",
+  "short_name": "Recorder",
+  "description": "Offline music-class recorder songbook and sticker chart for Leif and Louie.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff8ec",
+  "theme_color": "#2f63d6"
+}

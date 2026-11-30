@@ -4,8 +4,8 @@
 // AI calls (/api/*) always go to the network -- caching those would mean
 // stale or wrong answers, which isn't worth it for a couple hundred KB.
 
-const CACHE_VERSION = 'kidclaw-v2';
-const PRECACHE_URLS = ['/', '/index.html', '/manifest.json', '/favicon.png'];
+const CACHE_VERSION = 'kidclaw-v3';
+const PRECACHE_URLS = ['./', './index.html', './manifest.json', './favicon.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

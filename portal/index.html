@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>KidClaw Suite — Leif &amp; Louie</title>
+    <style>
+      * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: ui-rounded, system-ui, -apple-system, sans-serif;
+        background: radial-gradient(circle at top left, #1e293b 0%, #020617 100%);
+        color: #f8fafc;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+      .wrap { width: 100%; max-width: 860px; }
+      header { text-align: center; margin-bottom: 32px; }
+      h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 0 0 8px; }
+      p.sub { color: #94a3b8; font-size: 1.1rem; margin: 0; }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 20px;
+      }
+      a.card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 150px;
+        min-width: 64px;
+        padding: 24px;
+        border-radius: 28px;
+        text-decoration: none;
+        color: #fff;
+        background: rgba(255, 255, 255, 0.08);
+        border: 2px solid rgba(255, 255, 255, 0.16);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+        transition: transform 0.15s ease, background 0.2s ease;
+      }
+      a.card:hover, a.card:focus-visible {
+        transform: translateY(-4px);
+        background: rgba(255, 255, 255, 0.15);
+        outline: 3px solid #38bdf8;
+        outline-offset: 3px;
+      }
+      .icon { font-size: 2.5rem; margin-bottom: 12px; }
+      .title { font-size: 1.5rem; font-weight: 800; margin-bottom: 6px; }
+      .desc { font-size: 0.98rem; color: #cbd5e1; line-height: 1.4; }
+      .badge {
+        display: inline-block;
+        margin-top: 14px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #7dd3fc;
+      }
+      footer { text-align: center; margin-top: 32px; color: #64748b; font-size: 0.9rem; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header>
+        <h1>🚀 KidClaw Suite</h1>
+        <p class="sub">Offline-first adventures for Leif &amp; Louie (age 6) — tap any app to play!</p>
+      </header>
+
+      <section class="grid">
+        <a class="card" href="./explorer/">
+          <div>
+            <div class="icon">🤖</div>
+            <div class="title">KidClaw Explorer</div>
+            <div class="desc">Phonics, math, stars, Marble Run physics, Smash Race, and Mini-Game Arcade.</div>
+          </div>
+          <span class="badge">Offline PWA • Open</span>
+        </a>
+
+        <a class="card" href="./kidatlas/">
+          <div>
+            <div class="icon">☁️</div>
+            <div class="title">Puff's Weather &amp; Map</div>
+            <div class="desc">Explore states, weather adventures, and earn map stars with Puff the cloud.</div>
+          </div>
+          <span class="badge">Offline PWA • Open</span>
+        </a>
+
+        <a class="card" href="./recorder-quest/">
+          <div>
+            <div class="icon">🎵</div>
+            <div class="title">Recorder Quest</div>
+            <div class="desc">Music-class songbook, recorder fingerings, and sticker chart.</div>
+          </div>
+          <span class="badge">Offline PWA • Open</span>
+        </a>
+
+        <a class="card" href="./heart-pocket/">
+          <div>
+            <div class="icon">💛</div>
+            <div class="title">Secret Heart Pocket</div>
+            <div class="desc">Cozy bedtime storybook reader with Goodnight, My Brave Boys.</div>
+          </div>
+          <span class="badge">Offline PWA • Open</span>
+        </a>
+      </section>
+
+      <footer>100% Offline-First • No Ads • No External Links • Safe for Age 6</footer>
+    </main>
+  </body>
+</html>
