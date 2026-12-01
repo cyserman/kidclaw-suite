@@ -39,7 +39,7 @@ self.addEventListener('fetch', (event) => {
           if (response.ok) cache.put(request, response.clone());
           return response;
         })
-        .catch(() => cached);
+        .catch(() => new Response('', { status: 504, statusText: 'Offline' }));
 
       // Cache-first for instant loads; refresh in the background so the
       // next launch picks up new deploys.

@@ -11,6 +11,7 @@ import express from 'express';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI, Type } from '@google/genai';
+import { createLimiter } from '../../../shared/proxy/rateLimiter';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -62,7 +63,7 @@ TECHNICAL CONSTRAINTS:
 1. Single HTML string (HTML, CSS, JS inline).
 2. Canvas API for rendering.
 3. Web Audio API for generated sound effects.
-4. **Libraries**: You MAY use external CDNs (e.g., cdnjs) for libraries like Three.js, Matter.js, or Confetti.js if the user specifically requests "3D" or "Physics". Otherwise, stick to vanilla JS.
+4. **Libraries**: Do NOT use external CDNs or any network requests. Inline all code (vanilla JS or embedded library source) so the game runs fully offline inside a sandboxed iframe.
 5. **Title Screen**: Game MUST start with a Title Screen with the Game Name and a big 'Start' button. Do not start gameplay immediately. This is required to unlock AudioContext.
 
 When the user asks for a game, return ONLY the HTML code block.
@@ -77,19 +78,67 @@ if (!apiKey) {
 
 const ai = new GoogleGenAI({ apiKey: apiKey || '' });
 
+const MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+const MODEL_PRO = process.env.GEMINI_PRO_MODEL || 'gemini-2.5-pro';
+const limiter = createLimiter();
+const allowedOrigins = (process.env.KIDCLAW_ALLOWED_ORIGINS || '')
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
+
+function originAllowed(origin?: string): boolean {
+  if (!origin) return true;
+  try {
+    const { hostname } = new URL(origin);
+    if (hostname === 'localhost' || hostname === '127.0.0.1') return true;
+  } catch {
+    return false;
+  }
+  return allowedOrigins.includes(origin);
+}
+
 const app = express();
-app.use(express.json());
+app.use(express.json({ limit: '128kb' }));
+app.use((req, res, next) => {
+  const origin = req.headers.origin;
+  if (origin && originAllowed(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  }
+  if (req.method === 'OPTIONS') {
+    res.sendStatus(204);
+    return;
+  }
+  next();
+});
+
+function guard(req: express.Request, res: express.Response): boolean {
+  if (!originAllowed(req.headers.origin)) {
+    res.status(403).json({ error: 'Origin not allowed' });
+    return false;
+  }
+  const failure = limiter.take();
+  if (failure) {
+    res.status(failure.status).json({ error: failure.error });
+    return false;
+  }
+  return true;
+}
 
 app.post('/api/quiz', async (req, res) => {
-  const { subject } = req.body ?? {};
-  if (typeof subject !== 'string' || !subject.trim()) {
+  if (!guard(req, res)) return;
+  const subject =
+    typeof req.body?.subject === 'string' ? req.body.subject.trim().slice(0, 40) : '';
+  if (!subject) {
     res.status(400).json({ error: 'subject is required' });
     return;
   }
 
   try {
     const response = await ai.models.generateContent({
-      model: 'gemini-3-flash-preview',
+      model: MODEL,
       contents: `Generate a simple quiz question for a 6-year-old about ${subject}.
         Format as JSON: { "question": "string", "options": ["string", "string", "string", "string"], "correctAnswer": number (0-3) }.
         Make it fun and educational!`,
@@ -104,15 +153,17 @@ app.post('/api/quiz', async (req, res) => {
 });
 
 app.post('/api/chat', async (req, res) => {
-  const { message } = req.body ?? {};
-  if (typeof message !== 'string' || !message.trim()) {
+  if (!guard(req, res)) return;
+  const message =
+    typeof req.body?.message === 'string' ? req.body.message.trim().slice(0, 500) : '';
+  if (!message) {
     res.status(400).json({ error: 'message is required' });
     return;
   }
 
   try {
     const response = await ai.models.generateContent({
-      model: 'gemini-3-flash-preview',
+      model: MODEL,
       contents: message,
       config: { systemInstruction: SYSTEM_PROMPT },
     });
@@ -123,10 +174,11 @@ app.post('/api/chat', async (req, res) => {
   }
 });
 
-app.post('/api/game-ideas', async (_req, res) => {
+app.post('/api/game-ideas', async (req, res) => {
+  if (!guard(req, res)) return;
   try {
     const response = await ai.models.generateContent({
-      model: 'gemini-3-flash-preview',
+      model: MODEL,
       contents:
         'List 3 simple, fun HTML5 game ideas for 6-year-old twin boys. Examples: Hill Climber, Planet Smasher. Return only the titles as a JSON array of strings.',
       config: {
@@ -143,19 +195,21 @@ app.post('/api/game-ideas', async (_req, res) => {
 });
 
 app.post('/api/generate-game', async (req, res) => {
-  const { prompt, currentCode } = req.body ?? {};
-  if (typeof prompt !== 'string' || !prompt.trim()) {
+  if (!guard(req, res)) return;
+  const prompt = typeof req.body?.prompt === 'string' ? req.body.prompt.trim().slice(0, 1000) : '';
+  const currentCode = typeof req.body?.currentCode === 'string' ? req.body.currentCode.slice(0, 20000) : '';
+  if (!prompt) {
     res.status(400).json({ error: 'prompt is required' });
     return;
   }
 
-  const fullPrompt = typeof currentCode === 'string' && currentCode.trim()
+  const fullPrompt = currentCode.trim()
     ? `Here is an existing HTML5 game code:\n\n${currentCode}\n\nRequest: ${prompt}\n\nPlease modify the code above to satisfy the request. Return the FULL updated HTML file.`
     : `Create a new HTML5 game. Description: ${prompt}`;
 
   try {
     const response = await ai.models.generateContent({
-      model: 'gemini-3-pro-preview', // Pro for better coding logic
+      model: MODEL_PRO, // Pro for better coding logic
       contents: fullPrompt,
       config: {
         systemInstruction: GAME_STUDIO_SYSTEM_INSTRUCTION,

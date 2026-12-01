@@ -17,6 +17,16 @@ Canonical offline-first educational suite for **Leif and Louie (age 6)**.
 - **`portal/` & `.github/workflows/deploy-pages.yml`**: GitHub Pages launcher hub that builds and publishes all 4 offline PWAs under one URL.
 - **`prompts/`**: Engineering & kid-mode agent prompts (`KID_MODE_PROMPT.md`, `00`–`04`).
 
+## Hosting on GitHub Pages (free, public repo)
+
+GitHub Pages hosting is free for public repositories. The included `.github/workflows/deploy-pages.yml` builds the two React apps and publishes all four offline PWAs under one launcher URL.
+
+1. Push this repo to a **public** GitHub repository.
+2. Repo **Settings → Pages → Source → GitHub Actions**.
+3. The workflow runs on push to `main`/`master`; open the Pages URL and "Add to Home Screen."
+
+**Pages is static — it cannot run the Express/Gemini `/api` server.** On Pages the four PWAs work fully offline and AI features fall back to the bundled offline answers. To get AI on the web, host `shared/proxy/` (or `apps/kidclaw-explorer/server`) on a free Node host (Cloudflare Workers, Render, Fly.io, Vercel) with `GEMINI_API_KEY` + abuse caps set, then build with `VITE_KIDCLAW_PROXY_URL=https://your-proxy.example` and add that origin to `KIDCLAW_ALLOWED_ORIGINS`.
+
 ## Verification
 
 ```bash

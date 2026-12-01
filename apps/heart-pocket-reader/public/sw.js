@@ -31,7 +31,7 @@ self.addEventListener('fetch', (event) => {
           if (response.ok) cache.put(request, response.clone());
           return response;
         })
-        .catch(() => cached);
+        .catch(() => new Response('', { status: 504, statusText: 'Offline' }));
       return cached || networkFetch;
     }),
   );
