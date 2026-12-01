@@ -27,6 +27,12 @@ GitHub Pages hosting is free for public repositories. The included `.github/work
 
 **Pages is static — it cannot run the Express/Gemini `/api` server.** On Pages the four PWAs work fully offline and AI features fall back to the bundled offline answers. To get AI on the web, host `shared/proxy/` (or `apps/kidclaw-explorer/server`) on a free Node host (Cloudflare Workers, Render, Fly.io, Vercel) with `GEMINI_API_KEY` + abuse caps set, then build with `VITE_KIDCLAW_PROXY_URL=https://your-proxy.example` and add that origin to `KIDCLAW_ALLOWED_ORIGINS`.
 
+### AI on the web (optional, free)
+
+The repo includes a root `render.yaml` Blueprint that deploys the AI-enabled Explorer (React client + Express/Gemini `/api`). On [Render](https://render.com): **New → Blueprint → select this repo**, paste `GEMINI_API_KEY` when prompted, deploy. You get an HTTPS URL that works standalone on the tablet.
+
+To also light up AI inside the GitHub Pages build, add a repo **Actions variable** `KIDCLAW_PROXY_URL=https://<your-service>.onrender.com` (Settings → Secrets and variables → Actions → Variables) and re-run the deploy — the workflow passes it to the build as `VITE_KIDCLAW_PROXY_URL`, and the server already allows the `https://cyserman.github.io` origin. Leave it unset and Pages stays offline-only.
+
 ## Verification
 
 ```bash

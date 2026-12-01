@@ -28,6 +28,8 @@ jobs:
 
       - name: Build KidClaw Explorer
         working-directory: apps/kidclaw-explorer
+        env:
+          VITE_KIDCLAW_PROXY_URL: ${{ vars.KIDCLAW_PROXY_URL }}
         run: |
           npm ci
           npm run lint
