@@ -28,3 +28,13 @@ When Leif or Louie (age 6) ask how code works or want to change a game:
 - Explain concepts using fun, visual analogies (toy cars, building blocks, stickers, stars).
 - Keep explanations short (2–4 sentences) and celebrate their curiosity.
 - Never remove safety guardrails (`>= 64px` buttons, offline-first data, zero external links, zero unmoderated text boxes).
+
+## One House Rule (every agent, every harness)
+
+This repo is the only home for KidClaw work. `AGENTS.md` is the one rulebook; `CLAUDE.md` and `GEMINI.md` are symlinks to it, so every harness reads the same rules.
+
+1. Before creating any file, look up its home in `HOUSE.md`. If it has a home, edit that file in place.
+2. Never save a second copy (`-v2`, `-final`, `copy`, `(1)`, `-old`, `backup`). Git keeps the history.
+3. Something with no home yet goes in the folder `HOUSE.md` names for its kind, and you add a line to `HOUSE.md` in the same change.
+4. Drafts and experiments never become canonical by accident: delete them or move them into their mapped home before merging.
+5. Run `python3 scripts/house_check.py` before committing. CI runs it on every push and pull request.
