@@ -1,7 +1,7 @@
 {
   "name": "Puff's Weather & Map Adventure",
   "short_name": "KidAtlas",
-  "description": "Offline weather and map adventure for Leif and Louie.",
+  "description": "Offline weather and map adventure from Code Memories Studio.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

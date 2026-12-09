@@ -1,7 +1,7 @@
 {
   "name": "Builder's Bench",
   "short_name": "Bench",
-  "description": "Offline idea cards for Leif and Louie: say it, draw it, and send it to Dad's inbox.",
+  "description": "Offline idea cards for young builders: say it, draw it, and send it to Dad's inbox.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
