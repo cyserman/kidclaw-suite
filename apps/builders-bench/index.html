@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#2f63d6">
+<title>Builder's Bench</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%94%A8%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#fff8ec;--card:#ffffff;--ink:#2a2238;--soft:#6b5f7d;--line:#eadfcc;--band:#2f63d6;--sun:#ffcf3f;--go:#2e9d5a;--warn:#e53935;--p1:#2f63d6;--p2:#e0408a;--tap:76px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:600 20px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:var(--tap);min-width:var(--tap);border-radius:22px}
+button:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+.app{display:flex;flex-direction:column;height:100%;max-width:1400px;margin:0 auto}
+header{display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--band);color:#fff}
+header h1{font-size:26px;margin:0;flex:1;white-space:nowrap}
+.chip{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.18);padding:8px 14px;border-radius:999px;min-height:56px}
+.chip b{font-size:22px}
+.round{background:#fff;color:var(--band);font-size:32px;width:var(--tap);padding:0}
+.prompt{display:flex;align-items:center;gap:14px;padding:14px 20px;min-height:84px}
+.prompt p{margin:0;font-size:28px;flex:1}
+.prompt .w{border-bottom:5px solid transparent;transition:border-color .1s}
+.prompt .w.on{border-color:var(--sun)}
+main{flex:1;overflow:auto;padding:4px 20px 20px}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.tile{background:var(--card);border:4px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px 12px;min-height:170px;box-shadow:0 6px 0 var(--line)}
+.tile:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
+.tile .em{font-size:64px;line-height:1}
+.tile.p1{border-color:var(--p1)}.tile.p2{border-color:var(--p2)}
+.tile.turn{outline:6px solid var(--sun)}
+.tag{font-size:16px;color:var(--soft)}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center;margin-top:18px}
+.btn{background:var(--band);color:#fff;padding:0 28px;font-size:24px}
+.btn.go{background:var(--go)}.btn.alt{background:#fff;color:var(--ink);border:4px solid var(--line)}
+.mic{width:220px;height:220px;border-radius:50%;font-size:96px;background:var(--warn);color:#fff;box-shadow:0 10px 0 #a52622}
+.mic.rec{animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.timer{font-size:28px;color:var(--soft);min-width:120px;text-align:center}
+.draw{display:grid;grid-template-columns:auto 1fr;gap:14px;height:calc(100dvh - 330px);min-height:340px}
+.tools{display:grid;grid-template-columns:repeat(4,var(--tap));gap:10px;align-content:start}
+.tools button{background:#fff;border:4px solid var(--line);font-size:34px;padding:0}
+.tools button[aria-pressed="true"]{border-color:var(--band);background:#e7eefc}
+.sw{border-radius:50%!important}
+canvas{width:100%;height:100%;min-height:300px;background:#fff;border:4px solid var(--line);border-radius:22px;touch-action:none}
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{background:var(--card);border:4px solid var(--line);border-radius:22px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.card img{width:100%;border-radius:14px;border:2px solid var(--line);background:#fff}
+.status{font-size:20px}
+.empty{color:var(--soft);font-size:24px;text-align:center;padding:40px}
+.gu{background:#fff;border:4px solid var(--line);border-radius:22px;padding:16px 20px;font-weight:500}
+.gu h2{margin:4px 0 10px}
+.gu label{display:block;margin:8px 0}
+.gu input,.gu textarea,.gu select{font:inherit;font-weight:500;width:100%;padding:12px;border:2px solid var(--line);border-radius:12px}
+.gucard{border-top:2px solid var(--line);padding:12px 0;display:grid;grid-template-columns:200px 1fr;gap:14px}
+.gucard img{width:200px;border-radius:10px;border:2px solid var(--line)}
+.small{font-size:16px;color:var(--soft);font-weight:500}
+.hold{position:relative;overflow:hidden}
+.hold i{position:absolute;left:0;bottom:0;height:6px;background:var(--sun);width:0}
+#start{position:fixed;inset:0;background:var(--band);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;color:#fff;z-index:9;text-align:center;padding:20px}
+#start h2{font-size:44px;margin:0}
+#start button{background:var(--sun);color:var(--ink);font-size:40px;padding:0 48px;min-height:120px;border-radius:40px;box-shadow:0 10px 0 #c99b17}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.confetti span{position:absolute;top:-40px;font-size:36px;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (max-width:700px){header{gap:8px;padding:8px 10px}header h1{display:none}.chip .nm{display:none}header .chip:first-of-type{margin-left:auto}.chip{padding:6px 10px}header .round{width:64px;min-width:64px;min-height:64px;font-size:28px}.round{min-height:64px}.prompt p{font-size:22px}.draw{grid-template-columns:1fr;height:auto}canvas{height:52vh}.tools{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}.tools button{min-width:64px;min-height:64px}.gucard{grid-template-columns:1fr}.mic{width:170px;height:170px;font-size:72px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.confetti{display:none}}
+</style>
+</head>
+<body>
+<div id="start" role="dialog" aria-label="Start">
+  <div style="font-size:110px">🔨</div>
+  <h2>Builder's Bench</h2>
+  <button id="goBtn">Let's Go!</button>
+</div>
+
+<div class="app">
+  <header>
+    <h1>🔨 <span class="ttl">Builder's Bench</span></h1>
+    <div class="chip" id="chip1"><span>🔵</span><span class="nm" id="n1">Player 1</span><b id="s1">0⭐</b></div>
+    <div class="chip" id="chip2"><span>🩷</span><span class="nm" id="n2">Player 2</span><b id="s2">0⭐</b></div>
+    <button class="round" id="myCardsBtn" aria-label="My cards">📬</button>
+    <button class="round hold" id="guBtn" aria-label="Grown-ups: press and hold">🔒<i></i></button>
+  </header>
+  <div class="prompt">
+    <button class="round" id="repeatBtn" aria-label="Say it again" style="background:var(--sun);color:var(--ink)">🔁</button>
+    <p id="promptText" aria-live="polite"></p>
+  </div>
+  <main id="view"></main>
+</div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<script>
+'use strict';
+/* ---------- Data you can edit: the apps the boys can send ideas about ---------- */
+const APPS=[
+  {id:'explorer',name:'KidClaw Explorer',em:'🤖'},
+  {id:'kidatlas',name:"Puff's Weather & Map",em:'☁️'},
+  {id:'recorder',name:'Recorder Quest',em:'🎵'},
+  {id:'heart',name:'Heart Pocket Stories',em:'💛'},
+  {id:'radar',name:'KidRadar',em:'🌧️'},
+  {id:'newapp',name:'A brand-new app!',em:'🚀'}
+];
+const KINDS=[
+  {id:'bug',name:'Something is broken',em:'🐛'},
+  {id:'better',name:'Make it better',em:'✨'},
+  {id:'new',name:'Add something new',em:'💡'}
+];
+const STATUS={waiting:'📬 Waiting for Dad',building:'🔨 Dad is building it',shipped:'🏆 Shipped!'};
+const SAY_STATUS={waiting:'Waiting for Dad',building:'Dad is building it',shipped:'Shipped! You built that!'};
+
+/* ---------- Settings + progress (on this device only) ---------- */
+const KEY='kidclaw.bench.v1';
+let S={names:['Player 1','Player 2'],stars:[0,0],last:1,talk:true};
+try{const r=JSON.parse(localStorage.getItem(KEY));if(r&&typeof r==='object')S=Object.assign(S,r)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- Cards live in IndexedDB (voice clips are too big for localStorage) ---------- */
+let dbp=null;
+function db(){if(dbp)return dbp;dbp=new Promise((res,rej)=>{const r=indexedDB.open('kidclaw-bench',1);r.onupgradeneeded=()=>r.result.createObjectStore('cards',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});return dbp}
+async function store(mode,fn){const d=await db();return new Promise((res,rej)=>{const t=d.transaction('cards',mode);const q=fn(t.objectStore('cards'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)})}
+const putCard=c=>store('readwrite',s=>s.put(c));
+const delCard=id=>store('readwrite',s=>s.delete(id));
+const allCards=async()=>((await store('readonly',s=>s.getAll()))||[]).sort((a,b)=>b.when-a.when);
+
+/* ---------- Sound (made in the browser, works offline) ---------- */
+let AC=null;
+function tone(f,d,when=0,type='sine',vol=.2){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime+when,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
+const pop=()=>tone(660,.12,0,'triangle');
+const chime=()=>{tone(784,.25);tone(988,.25,.12);tone(1319,.4,.24)};
+const fanfare=()=>{[523,659,784,1047].forEach((f,i)=>tone(f,.3,i*.13,'triangle',.18))};
+
+/* ---------- Voice: read everything aloud, underline the words ---------- */
+let lastPrompt='';let wordTimer=null;
+function setPrompt(text,speakIt=true){
+  lastPrompt=text;const p=document.getElementById('promptText');
+  p.innerHTML=text.split(' ').map(w=>`<span class="w">${esc(w)}</span>`).join(' ');
+  if(speakIt)speak(text,true);
+}
+function speak(text,underline=false){
+  clearInterval(wordTimer);document.querySelectorAll('.w.on').forEach(e=>e.classList.remove('on'));
+  if(!S.talk)return;
+  try{const ss=window.speechSynthesis;if(!ss)return;ss.cancel();
+    const u=new SpeechSynthesisUtterance(text);u.rate=.92;u.pitch=1.1;u.lang='en-US';
+    if(underline){const ws=[...document.querySelectorAll('#promptText .w')];let i=0,got=false;
+      const mark=k=>{ws.forEach((w,j)=>w.classList.toggle('on',j===k))};
+      u.onboundary=e=>{if(e.name&&e.name!=='word')return;got=true;clearInterval(wordTimer);
+        let c=0;for(let k=0;k<ws.length;k++){if(c>=e.charIndex){mark(k);return}c+=ws[k].textContent.length+1}mark(ws.length-1)};
+      u.onstart=()=>{mark(0);wordTimer=setInterval(()=>{if(got){clearInterval(wordTimer);return}i++;if(i>=ws.length){clearInterval(wordTimer);return}mark(i)},380)};
+      u.onend=()=>{clearInterval(wordTimer);mark(-1)}}
+    ss.speak(u)}catch(e){}
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const $=id=>document.getElementById(id);
+const view=$('view');
+
+/* Every kid button says its name when tapped */
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-say]');if(b){pop();speak(b.dataset.say)}},true);
+
+/* ---------- Flow state ---------- */
+let draft=null;
+function startDraft(p){draft={id:'c'+Date.now(),who:p,app:null,kind:null,audio:null,sketch:null,when:Date.now(),status:'waiting',note:''};}
+function header(){[0,1].forEach(i=>{$('n'+(i+1)).textContent=S.names[i];$('s'+(i+1)).textContent=S.stars[i]+'⭐'})}
+
+/* ---------- Screens ---------- */
+function scrWho(){
+  const next=S.last===0?1:0;
+  setPrompt(`Who is building? It is ${S.names[next]}'s turn.`);
+  view.innerHTML=`<div class="grid" style="max-width:760px;margin:20px auto">
+    ${[0,1].map(i=>`<button class="tile p${i+1} ${i===next?'turn':''}" data-p="${i}" data-say="${esc(S.names[i])}">
+      <span class="em">${i?'🩷':'🔵'}</span>${esc(S.names[i])}<span class="tag">${S.stars[i]} stars</span></button>`).join('')}</div>`;
+  view.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{startDraft(+b.dataset.p);setTimeout(scrApp,500)});
+}
+function scrApp(){
+  setPrompt('Which app do you want to work on?');
+  view.innerHTML=`<div class="grid">${APPS.map(a=>`<button class="tile" data-a="${a.id}" data-say="${esc(a.name)}"><span class="em">${a.em}</span>${esc(a.name)}</button>`).join('')}</div>
+  <div class="row"><button class="btn alt" id="back" data-say="Back">← Back</button></div>`;
+  view.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{draft.app=b.dataset.a;setTimeout(scrKind,500)});
+  $('back').onclick=scrWho;
+}
+function scrKind(){
+  setPrompt('What kind of idea is it?');
+  view.innerHTML=`<div class="grid" style="max-width:1000px;margin:0 auto">${KINDS.map(k=>`<button class="tile" data-k="${k.id}" data-say="${esc(k.name)}"><span class="em">${k.em}</span>${esc(k.name)}</button>`).join('')}</div>
+  <div class="row"><button class="btn alt" id="back" data-say="Back">← Back</button></div>`;
+  view.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{draft.kind=b.dataset.k;setTimeout(scrTalk,500)});
+  $('back').onclick=scrApp;
+}
+let rec=null,chunks=[],tick=null;
+function scrTalk(){
+  const can=!!(navigator.mediaDevices&&window.MediaRecorder);
+  setPrompt(can?'Tap the big button and tell Dad your idea. What does it look like? What should the buttons do?':'This device cannot record. Tap Next to draw your idea.');
+  view.innerHTML=`<div class="row" style="margin-top:24px">
+     ${can?`<button class="mic" id="mic" aria-label="Record">🎤</button>`:''}
+   </div>
+   <div class="row"><span class="timer" id="tm">${draft.audio?'Got it!':''}</span></div>
+   <div class="row">
+     <button class="btn alt" id="play" data-say="Listen" ${draft.audio?'':'hidden'}>▶️ Listen</button>
+     <button class="btn alt" id="back" data-say="Back">← Back</button>
+     <button class="btn go" id="next" data-say="Now draw it">Draw it ✏️ →</button>
+   </div>`;
+  $('back').onclick=()=>{stopRec();scrKind()};
+  $('next').onclick=()=>{stopRec();setTimeout(scrDraw,400)};
+  $('play').onclick=()=>{if(draft.audio)new Audio(URL.createObjectURL(draft.audio)).play().catch(()=>{})};
+  if(can)$('mic').onclick=toggleRec;
+}
+async function toggleRec(){
+  if(rec&&rec.state==='recording'){stopRec();return}
+  try{
+    window.speechSynthesis&&speechSynthesis.cancel();
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    chunks=[];rec=new MediaRecorder(stream);
+    rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+    rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());if(chunks.length){draft.audio=new Blob(chunks,{type:rec.mimeType||'audio/webm'});chime();$('tm')&&($('tm').textContent='Got it!');$('play')&&($('play').hidden=false);setPrompt('Got it! Tap Listen to hear it, or Draw it.')}};
+    rec.start();$('mic').classList.add('rec');$('mic').textContent='⏹️';
+    let s=0;$('tm').textContent='0:00';tick=setInterval(()=>{s++;$('tm')&&($('tm').textContent=`0:${String(s).padStart(2,'0')}`);if(s>=90)stopRec()},1000);
+  }catch(e){setPrompt('The microphone is off. Ask a grown-up to turn it on, or tap Draw it.')}
+}
+function stopRec(){clearInterval(tick);if(rec&&rec.state==='recording')rec.stop();const m=$('mic');if(m){m.classList.remove('rec');m.textContent='🎤'}}
+
+/* ---------- Sketch pad ---------- */
+const COLORS=['#2a2238','#e53935','#2f63d6','#2e9d5a','#f2a900','#e0408a'];
+const STAMPS=['⭐','🔘','➡️','🖼️','🔊','🐛'];
+function scrDraw(){
+  setPrompt('Draw what it should look like. Use boxes for buttons. Then tap Save.');
+  view.innerHTML=`<div class="draw">
+    <div class="tools">
+      <button data-t="pen" aria-pressed="true" aria-label="Pen" data-say="Pen">✏️</button>
+      <button data-t="box" aria-pressed="false" aria-label="Box" data-say="Box">⬜</button>
+      ${STAMPS.map(s=>`<button data-t="stamp" data-s="${s}" aria-pressed="false" aria-label="Sticker" data-say="Sticker">${s}</button>`).join('')}
+      ${COLORS.map(c=>`<button class="sw" data-c="${c}" aria-label="Color" data-say="Color" style="background:${c}"></button>`).join('')}
+      <button data-t="erase" aria-pressed="false" aria-label="Eraser" data-say="Eraser">🧽</button>
+      <button id="undo" aria-label="Undo" data-say="Undo">↩️</button>
+    </div>
+    <canvas id="cv" aria-label="Drawing space"></canvas>
+  </div>
+  <div class="row">
+    <button class="btn alt" id="back" data-say="Back">← Back</button>
+    <button class="btn alt" id="clear" data-say="Start over">🗑️ Start over</button>
+    <button class="btn go" id="saveBtn" data-say="Save it">Save it! 💾</button>
+  </div>`;
+  const cv=$('cv'),cx=cv.getContext('2d');let tool='pen',stamp='⭐',color=COLORS[0],down=false,last=null,boxStart=null,snap=null;const hist=[];
+  function fit(){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;const old=cv.width?cv.toDataURL():null;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);cx.setTransform(d,0,0,d,0,0);cx.fillStyle='#fff';cx.fillRect(0,0,r.width,r.height);
+    const src=draft.sketch||old;if(src){const im=new Image();im.onload=()=>cx.drawImage(im,0,0,r.width,r.height);im.src=src}}
+  requestAnimationFrame(fit);
+  const P=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+  const push=()=>{hist.push(cv.toDataURL());if(hist.length>15)hist.shift()};
+  const restore=(src,cb)=>{const r=cv.getBoundingClientRect(),im=new Image();im.onload=()=>{cx.fillStyle='#fff';cx.fillRect(0,0,r.width,r.height);cx.drawImage(im,0,0,r.width,r.height);cb&&cb()};im.src=src};
+  view.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tool=b.dataset.t;if(b.dataset.s)stamp=b.dataset.s;view.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  view.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{color=b.dataset.c;if(tool==='erase'||tool==='stamp'){tool='pen';view.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.t==='pen'))}});
+  cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);const p=P(e);push();
+    if(tool==='stamp'){cx.font='56px system-ui';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(stamp,p.x,p.y);pop();return}
+    down=true;last=p;if(tool==='box'){boxStart=p;snap=cv.toDataURL()}};
+  cv.onpointermove=e=>{if(!down)return;const p=P(e);
+    if(tool==='box'){restore(snap,()=>{cx.strokeStyle=color;cx.lineWidth=6;cx.beginPath();const x=Math.min(boxStart.x,p.x),y=Math.min(boxStart.y,p.y);cx.roundRect?cx.roundRect(x,y,Math.abs(p.x-boxStart.x),Math.abs(p.y-boxStart.y),14):cx.rect(x,y,Math.abs(p.x-boxStart.x),Math.abs(p.y-boxStart.y));cx.stroke()});return}
+    cx.strokeStyle=tool==='erase'?'#fff':color;cx.lineWidth=tool==='erase'?34:8;cx.lineCap='round';cx.lineJoin='round';cx.beginPath();cx.moveTo(last.x,last.y);cx.lineTo(p.x,p.y);cx.stroke();last=p};
+  cv.onpointerup=cv.onpointercancel=()=>{down=false};
+  $('undo').onclick=()=>{const s=hist.pop();if(s)restore(s)};
+  $('clear').onclick=()=>{push();const r=cv.getBoundingClientRect();cx.fillStyle='#fff';cx.fillRect(0,0,r.width,r.height);draft.sketch=null};
+  $('back').onclick=()=>{draft.sketch=cv.toDataURL('image/png');scrTalk()};
+  $('saveBtn').onclick=async()=>{draft.sketch=hasInk(cv)?cv.toDataURL('image/png'):null;
+    if(!draft.audio&&!draft.sketch){setPrompt('Tell Dad your idea or draw it first!');return}
+    await putCard(draft);S.stars[draft.who]+=1;S.last=draft.who;save();header();setTimeout(scrDone,300)};
+}
+function hasInk(cv){try{const d=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data;for(let i=0;i<d.length;i+=64){if(d[i]<250||d[i+1]<250||d[i+2]<250)return true}}catch(e){return true}return false}
+function scrDone(){
+  fanfare();confetti();
+  const other=draft.who===0?1:0;
+  setPrompt(`Great building, ${S.names[draft.who]}! Your idea card is in Dad's inbox. You got a star!`);
+  view.innerHTML=`<div style="text-align:center;font-size:120px;margin-top:10px">📬</div>
+   <div class="row">
+     <button class="btn go" id="other" data-say="${esc(S.names[other])}'s turn">${esc(S.names[other])}'s turn →</button>
+     <button class="btn alt" id="again" data-say="Another idea">Another idea 💡</button>
+     <button class="btn alt" id="mine" data-say="My cards">My cards 📬</button>
+   </div>`;
+  $('other').onclick=()=>{startDraft(other);setTimeout(scrApp,500)};
+  $('again').onclick=()=>{startDraft(draft.who);setTimeout(scrApp,500)};
+  $('mine').onclick=scrMine;
+}
+function confetti(){const c=$('confetti');c.innerHTML='';for(let i=0;i<28;i++){const s=document.createElement('span');s.textContent=['⭐','🎉','🔨','💡','✨'][i%5];s.style.left=Math.random()*100+'vw';s.style.animationDelay=(Math.random()*.6)+'s';c.appendChild(s)}setTimeout(()=>c.innerHTML='',3200)}
+
+/* ---------- Kid view of their cards ---------- */
+async function scrMine(){
+  stopRec();const cards=await allCards();
+  setPrompt(cards.length?'Here are your idea cards. Tap one to hear it.':'No idea cards yet. Tap Start building!');
+  view.innerHTML=(cards.length?`<div class="cards">${cards.map(c=>{const a=APPS.find(x=>x.id===c.app)||APPS[5],k=KINDS.find(x=>x.id===c.kind)||KINDS[1];
+     return `<button class="card" data-id="${c.id}" style="text-align:left">
+       ${c.sketch?`<img src="${c.sketch}" alt="Drawing">`:`<div style="font-size:72px;text-align:center">${a.em}</div>`}
+       <div>${a.em} ${k.em} <b>${esc(S.names[c.who])}</b></div>
+       <div class="status">${STATUS[c.status]}</div></button>`}).join('')}</div>`:`<div class="empty">📭</div>`)+
+   `<div class="row"><button class="btn go" id="build" data-say="Start building">Start building 🔨</button></div>`;
+  view.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{const c=cards.find(x=>x.id===b.dataset.id);speak(SAY_STATUS[c.status]);if(c.audio)setTimeout(()=>new Audio(URL.createObjectURL(c.audio)).play().catch(()=>{}),1600)});
+  $('build').onclick=scrWho;
+}
+
+/* ---------- Grown-up gate (press and hold) ---------- */
+(function(){const b=$('guBtn'),bar=b.querySelector('i');let t=null,st=0;
+  const go=e=>{e.preventDefault();st=Date.now();bar.style.width='0';t=setInterval(()=>{const p=Math.min(1,(Date.now()-st)/2500);bar.style.width=p*100+'%';if(p>=1){clearInterval(t);bar.style.width='0';scrGrown()}},50)};
+  const stop=()=>{clearInterval(t);bar.style.width='0'};
+  b.addEventListener('pointerdown',go);['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,stop));
+  b.addEventListener('click',()=>speak('Grown-ups: press and hold.'));
+})();
+async function scrGrown(){
+  stopRec();const cards=await allCards();window.speechSynthesis&&speechSynthesis.cancel();
+  setPrompt('Grown-ups only.',false);
+  view.innerHTML=`<div class="gu">
+    <h2>Dad's inbox (${cards.length})</h2>
+    <p class="small">Cards stay on this device. Nothing is sent anywhere unless you tap Save report or Share.</p>
+    <div class="row" style="justify-content:flex-start">
+      <button class="btn" id="exp">Save report file</button>
+      ${navigator.canShare?'<button class="btn alt" id="share">Share report…</button>':''}
+      <button class="btn alt" id="done">Back to kids</button>
+    </div>
+    ${cards.map(c=>{const a=APPS.find(x=>x.id===c.app)||APPS[5],k=KINDS.find(x=>x.id===c.kind)||KINDS[1];
+      return `<div class="gucard" data-id="${c.id}">
+        <div>${c.sketch?`<img src="${c.sketch}" alt="Sketch">`:'<div style="font-size:64px">'+a.em+'</div>'}</div>
+        <div><b>${esc(S.names[c.who])}</b> · ${esc(a.name)} · ${esc(k.name)}<br><span class="small">${new Date(c.when).toLocaleString()}</span>
+          ${c.audio?`<audio controls style="width:100%;margin-top:6px" data-au="${c.id}"></audio>`:'<p class="small">No voice clip.</p>'}
+          <label>What they said (your words, for Claude)<textarea rows="2" data-note>${esc(c.note||'')}</textarea></label>
+          <label>Status <select data-st>${Object.keys(STATUS).map(s=>`<option value="${s}" ${s===c.status?'selected':''}>${STATUS[s]}</option>`).join('')}</select></label>
+          <div class="row" style="justify-content:flex-start"><button class="btn alt" data-save>Save card</button><button class="btn alt" data-del style="color:var(--warn)">Delete</button></div>
+        </div></div>`}).join('')}
+    <h2>Settings</h2>
+    <label>Player 1 name <input id="nm1" value="${esc(S.names[0])}" maxlength="20"></label>
+    <label>Player 2 name <input id="nm2" value="${esc(S.names[1])}" maxlength="20"></label>
+    <label><input type="checkbox" id="talk" ${S.talk?'checked':''} style="width:auto"> Read everything aloud</label>
+    <div class="row" style="justify-content:flex-start"><button class="btn" id="saveSet">Save settings</button><button class="btn alt" id="reset" style="color:var(--warn)">Erase all cards and stars</button></div>
+    <p class="small">Voice works offline once the tablet's English text-to-speech voice is downloaded (Settings → Text-to-speech → Google → install voice data).</p>
+  </div>`;
+  cards.forEach(c=>{if(c.audio){const el=view.querySelector(`[data-au="${c.id}"]`);el.src=URL.createObjectURL(c.audio)}});
+  view.querySelectorAll('.gucard').forEach(row=>{const c=cards.find(x=>x.id===row.dataset.id);
+    row.querySelector('[data-save]').onclick=async()=>{const was=c.status;c.note=row.querySelector('[data-note]').value.slice(0,2000);c.status=row.querySelector('[data-st]').value;
+      if(was!=='shipped'&&c.status==='shipped'){S.stars[c.who]+=3;save();header()}await putCard(c);row.querySelector('[data-save]').textContent='Saved ✓'};
+    row.querySelector('[data-del]').onclick=async()=>{if(confirm('Delete this card?')){await delCard(c.id);scrGrown()}}});
+  $('done').onclick=()=>{setPrompt('');scrWho()};
+  $('exp').onclick=async()=>download(await report(cards));
+  if($('share'))$('share').onclick=async()=>{const f=new File([await report(cards)],fileName(),{type:'text/html'});try{if(navigator.canShare({files:[f]}))await navigator.share({files:[f],title:"Builder's Bench cards"})}catch(e){}};
+  $('saveSet').onclick=()=>{S.names=[$('nm1').value.trim()||'Player 1',$('nm2').value.trim()||'Player 2'];S.talk=$('talk').checked;save();header();$('saveSet').textContent='Saved ✓'};
+  $('reset').onclick=async()=>{if(confirm('Erase every card and all stars on this device?')){for(const c of cards)await delCard(c.id);S.stars=[0,0];save();header();scrGrown()}};
+}
+const fileName=()=>`builders-bench-${new Date().toISOString().slice(0,10)}.html`;
+function b64(blob){return new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(blob)})}
+async function report(cards){
+  const rows=[];const text=[];
+  for(const [i,c] of cards.entries()){const a=APPS.find(x=>x.id===c.app)||APPS[5],k=KINDS.find(x=>x.id===c.kind)||KINDS[1];
+    const au=c.audio?await b64(c.audio):'';
+    text.push(`Card ${i+1} | ${S.names[c.who]} | ${a.name} | ${k.name} | ${STATUS[c.status].replace(/^\S+ /,'')} | ${new Date(c.when).toLocaleDateString()}\n  What they want: ${c.note||'(listen to the clip)'}`);
+    rows.push(`<section><h2>Card ${i+1}: ${esc(a.name)} · ${esc(k.name)}</h2><p>${esc(S.names[c.who])} · ${new Date(c.when).toLocaleString()} · ${esc(STATUS[c.status])}</p>
+      ${c.note?`<p><b>What they want:</b> ${esc(c.note)}</p>`:''}${au?`<audio controls src="${au}"></audio>`:''}${c.sketch?`<p><img src="${c.sketch}" style="max-width:100%;border:1px solid #ccc"></p>`:''}</section>`)}
+  return `<!doctype html><meta charset="utf-8"><title>Builder's Bench cards</title><body style="font-family:system-ui;max-width:900px;margin:auto;padding:16px">
+  <h1>Builder's Bench cards (${cards.length})</h1><h2>Copy this into Claude</h2><pre style="white-space:pre-wrap;background:#f6f3ee;padding:12px">${esc(text.join('\n\n'))}</pre>${rows.join('')}</body>`;
+}
+function download(html){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=fileName();document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+
+/* ---------- Wire-up ---------- */
+$('repeatBtn').onclick=()=>speak(lastPrompt,true);
+$('myCardsBtn').onclick=()=>{pop();scrMine()};
+$('goBtn').onclick=()=>{tone(1,.01);$('start').remove();header();scrWho()};
+header();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>

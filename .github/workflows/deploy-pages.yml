@@ -51,6 +51,8 @@ jobs:
           cp -r apps/heart-pocket-reader/dist/* _site/heart-pocket/
           cp apps/kidatlas/index.html apps/kidatlas/manifest.json apps/kidatlas/sw.js _site/kidatlas/
           cp apps/recorder-quest/index.html apps/recorder-quest/manifest.json apps/recorder-quest/sw.js _site/recorder-quest/
+          mkdir -p _site/builders-bench
+          cp apps/builders-bench/index.html apps/builders-bench/manifest.json apps/builders-bench/sw.js _site/builders-bench/
 
       - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3

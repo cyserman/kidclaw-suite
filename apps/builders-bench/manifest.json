@@ -1,0 +1,11 @@
+{
+  "name": "Builder's Bench",
+  "short_name": "Bench",
+  "description": "Offline idea cards for Leif and Louie: say it, draw it, and send it to Dad's inbox.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff8ec",
+  "theme_color": "#2f63d6"
+}
