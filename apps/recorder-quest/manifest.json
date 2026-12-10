@@ -1,7 +1,7 @@
 {
   "name": "Recorder Quest",
   "short_name": "Recorder",
-  "description": "Offline music-class recorder songbook and sticker chart for Leif and Louie.",
+  "description": "Offline music-class recorder songbook and sticker chart from Code Memories Studio.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
