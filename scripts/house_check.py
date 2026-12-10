@@ -39,10 +39,14 @@ for name, paths in docs.items():
     if len(paths) > 1:
         problems.append(f"same document in {len(paths)} places: " + ", ".join(paths))
 
+# Platform files that build tools generate as identical copies (Android day/night splash, round launcher, Capacitor splash sources).
+GENERATED = ("/android/app/src/main/res/", "/assets/splash")
 by_hash = collections.defaultdict(list)
 for f in files:
     path = root / f
     if path.name in {"package-lock.json", "pnpm-lock.yaml", "yarn.lock"} or path.is_symlink() or not path.is_file():
+        continue
+    if any(g in "/" + f for g in GENERATED):  # build tools write these duplicates on purpose
         continue
     data = path.read_bytes()
     if len(data) > 200:

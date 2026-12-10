@@ -2,8 +2,9 @@
 window.KR = window.KR || {};
 
 KR.config = {
-  // Default view: Pottstown, PA area. "Find Me" overrides this with GPS.
-  home: { lat: 40.245, lng: -75.649, zoom: 8 },
+  // Default view: all of Pennsylvania. No real home location in public code; the kids' 🏰 Home Base
+  // sticker (saved on the tablet) or "Find Me" GPS takes them to their own town.
+  home: { lat: 40.9, lng: -77.7, zoom: 7 },
   minZoom: 3,
   maxZoom: 12,
 
