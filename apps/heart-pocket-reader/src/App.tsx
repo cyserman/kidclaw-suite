@@ -168,7 +168,7 @@ export default function App() {
         </button>
 
         <div className="text-center text-night-300 text-sm font-medium">
-          100% Offline Bedtime Reader • Leif &amp; Louie
+          100% Offline Bedtime Reader • Lee &amp; Lew
         </div>
 
         {pageIndex < totalPages - 1 ? (

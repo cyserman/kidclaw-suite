@@ -10,7 +10,7 @@ import { Stage, Layer, Circle, Rect, Text as KonvaText } from 'react-konva';
 import MarbleRunBuilder from './components/MarbleRunBuilder';
 import GameStudio from './components/GameStudio';
 import { speak, playSfx } from '../../../shared/audio-tts';
-import { TurnFairness, Turn } from '../../../shared/engine/turnFairness';
+import { TurnFairness, Turn, KID_NAMES, BOTH_KIDS } from '../../../shared/engine/turnFairness';
 import { proxyRequest } from '../../../shared/engine/proxyClient';
 import {
   Subject,
@@ -51,11 +51,11 @@ const SAFE_QUICK_QUESTIONS = [
   "How do we clap the big word Friction?",
 ];
 
-const turnFairness = new TurnFairness(['LEIF', 'LOUIE', 'TEAM']);
+const turnFairness = new TurnFairness(['KID1', 'KID2', 'TEAM']);
 
 const TURN_LABELS: Record<Turn, string> = {
-  LEIF: "Leif's Turn",
-  LOUIE: "Louie's Turn",
+  KID1: `${KID_NAMES.KID1}'s Turn`,
+  KID2: `${KID_NAMES.KID2}'s Turn`,
   TEAM: 'Twin Team Turn',
 };
 
@@ -295,7 +295,7 @@ export default function App() {
   const [activePhonicsCategory, setActivePhonicsCategory] = useState<string>('All');
 
   useEffect(() => {
-    speak("Hey Leif and Louie! What do you want to learn today?");
+    speak(`Hey ${BOTH_KIDS}! What do you want to learn today?`);
   }, []);
 
   const cycleTurn = (): Turn => {
@@ -402,7 +402,7 @@ export default function App() {
       playSfx('ding');
       const updated = recordStar(subject, activeTurn);
       setProgress(updated);
-      const who = activeTurn === 'LEIF' ? 'Leif' : activeTurn === 'LOUIE' ? 'Louie' : 'Team';
+      const who = activeTurn === 'TEAM' ? 'Team' : KID_NAMES[activeTurn];
       const msg = `Great job, ${who}! That's right! You earned a star!`;
       setFeedback(msg);
       speak(msg);
@@ -465,10 +465,10 @@ export default function App() {
 
           <div className="flex flex-wrap items-center gap-4">
             <div className="glass px-4 py-2 rounded-2xl flex items-center gap-2">
-              <span className="text-sm font-bold text-blue-300">Leif: ⭐ {progress.byTurn.LEIF}</span>
+              <span className="text-sm font-bold text-blue-300">{KID_NAMES.KID1}: ⭐ {progress.byTurn.KID1}</span>
             </div>
             <div className="glass px-4 py-2 rounded-2xl flex items-center gap-2">
-              <span className="text-sm font-bold text-emerald-300">Louie: ⭐ {progress.byTurn.LOUIE}</span>
+              <span className="text-sm font-bold text-emerald-300">{KID_NAMES.KID2}: ⭐ {progress.byTurn.KID2}</span>
             </div>
             <div className="glass px-4 py-2 rounded-2xl flex items-center gap-2">
               <Award className="w-5 h-5 text-amber-400" />
@@ -979,7 +979,7 @@ export default function App() {
         >
           👋 Sign Off: &ldquo;{TRIP_SIGNOFF}&rdquo;
         </button>
-        <p>Made for Leif &amp; Louie (age 6) to explore the universe! 🚀</p>
+        <p>Made for {KID_NAMES.KID1} &amp; {KID_NAMES.KID2} (age 6) to explore the universe! 🚀</p>
       </footer>
     </div>
   );

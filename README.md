@@ -1,6 +1,6 @@
 # KidClaw Suite
 
-Canonical offline-first educational suite for **Leif and Louie (age 6)**.
+Canonical offline-first educational suite for **Lee and Lew (age 6)**.
 
 ## Active Apps
 

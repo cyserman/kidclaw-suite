@@ -1,11 +1,15 @@
-export type Turn = 'LEIF' | 'LOUIE' | 'TEAM';
+export type Turn = 'KID1' | 'KID2' | 'TEAM';
+
+// Display names live here and nowhere else. Change them in this one place.
+export const KID_NAMES: Record<'KID1' | 'KID2', string> = { KID1: 'Lee', KID2: 'Lew' };
+export const BOTH_KIDS = `${KID_NAMES.KID1} and ${KID_NAMES.KID2}`;
 
 export class TurnFairness {
   private turns: Turn[];
   private index = 0;
 
-  constructor(sequence: Turn[] = ['LEIF', 'LOUIE', 'TEAM']) {
-    this.turns = sequence.length ? sequence : ['LEIF', 'LOUIE', 'TEAM'];
+  constructor(sequence: Turn[] = ['KID1', 'KID2', 'TEAM']) {
+    this.turns = sequence.length ? sequence : ['KID1', 'KID2', 'TEAM'];
   }
 
   next(): Turn {

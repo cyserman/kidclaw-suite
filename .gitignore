@@ -9,3 +9,21 @@ apps/playablegenie/
 .DS_Store
 *.log
 *.deb
+
+# Added 2026-12-09: keep build drops, local tooling and legacy out of the public repo
+*.zip
+*.apk
+*.aab
+*.jks
+*.keystore
+.obsidian/
+kidclaw_project/
+radar app/
+_to_delete/
+
+# Local-only list of real names that must never be committed (read by verify checks)
+.private-names
+
+# Private review records kept locally
+/Incoming_project_files/KidClaw Suite Review.xlsx
+/Incoming_project_files/ChatGPT Review Verdicts and Record Map.xlsx
