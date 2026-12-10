@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="sky" cx="50%" cy="40%" r="70%">
+      <stop offset="0" stop-color="#a5e4ff"/>
+      <stop offset="1" stop-color="#4dabf7"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#sky)"/>
+  <!-- radar rings -->
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="10">
+    <circle cx="256" cy="270" r="200"/>
+    <circle cx="256" cy="270" r="140"/>
+  </g>
+  <path d="M256 270 L256 70 A200 200 0 0 1 429 170 Z" fill="#51cf66" fill-opacity="0.55"/>
+  <!-- rain blobs -->
+  <circle cx="352" cy="150" r="22" fill="#fdf802"/>
+  <circle cx="380" cy="186" r="14" fill="#fd0000"/>
+  <!-- cloud -->
+  <path d="M150 380 Q84 380 84 326 Q84 278 138 272 Q144 206 216 200 Q270 194 294 242 Q350 222 382 272 Q416 296 404 340 Q394 380 344 380 Z"
+        fill="#ffffff" stroke="#1d3557" stroke-width="14" stroke-linejoin="round"/>
+  <ellipse cx="214" cy="306" rx="15" ry="20" fill="#1d3557"/>
+  <ellipse cx="300" cy="306" rx="15" ry="20" fill="#1d3557"/>
+  <path d="M222 342 Q257 372 292 342" fill="none" stroke="#1d3557" stroke-width="12" stroke-linecap="round"/>
+  <ellipse cx="178" cy="340" rx="18" ry="11" fill="#ffb3c7"/>
+  <ellipse cx="336" cy="340" rx="18" ry="11" fill="#ffb3c7"/>
+</svg>

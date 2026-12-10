@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#7fd3ff">
+  <meta name="description" content="KidRadar - watch real, live rain and storms move across the map.">
+  <title>KidRadar</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="map" aria-label="Live weather map"></div>
+
+  <!-- Mascot + color decoder -->
+  <section id="mascot" class="mascot" data-mood="happy">
+    <button class="mascot-face" aria-label="Show what the colors mean"></button>
+    <div class="mascot-text">
+      <p class="mascot-bubble" role="status" aria-live="polite">Hi! I'm Drizzle!</p>
+      <ul class="legend" aria-label="What the colors mean"></ul>
+    </div>
+  </section>
+
+  <!-- Right side tools -->
+  <nav class="side-tools" aria-label="Map tools">
+    <button id="btnFind" class="tool" aria-label="Find me"><span>📍</span><em>Find Me</em></button>
+    <button id="btnZoomIn" class="tool" aria-label="Zoom in"><span>➕</span></button>
+    <button id="btnZoomOut" class="tool" aria-label="Zoom out"><span>➖</span></button>
+    <button id="btnStamp" class="tool" aria-pressed="false" aria-label="Stamp mode"><span>🎨</span><em>Stamps</em></button>
+    <button id="btnSource" class="tool" aria-label="Switch map"><span>🇺🇸</span><em>USA</em></button>
+    <button id="btnMute" class="tool" aria-pressed="false" aria-label="Sound on or off"><span>🔊</span></button>
+    <button id="btnVoice" class="tool" aria-pressed="false" aria-label="Read out loud"><span>🗣️</span></button>
+  </nav>
+
+  <!-- Bottom controls -->
+  <section id="bottomUI" class="bottom-ui">
+    <div id="stampTray" class="tray stamp-tray" hidden aria-label="Pick a sticker">
+      <button class="chip" data-tool="home" aria-label="Home Base">🏰</button>
+      <button class="chip" data-tool="duck" aria-label="Rubber Ducky">🦆</button>
+      <button class="chip" data-tool="bolt" aria-label="Lightning">⚡</button>
+      <button class="chip" data-tool="rainbow" aria-label="Rainbow">🌈</button>
+      <button class="chip chip-clear" id="btnClearStamps" aria-label="Clear all stickers">🧽</button>
+    </div>
+
+    <div class="tray soundboard" aria-label="Weather sounds">
+      <button class="chip" data-sound="thunder" aria-label="Thunder">⛈️<em>Thunder</em></button>
+      <button class="chip" data-sound="rain" aria-label="Rain">🌧️<em>Rain</em></button>
+      <button class="chip" data-sound="wind" aria-label="Wind">💨<em>Wind</em></button>
+      <button class="chip" data-sound="ping" aria-label="Radar ping">📡<em>Ping</em></button>
+    </div>
+
+    <div class="timeline">
+      <button id="btnPlay" class="play" aria-label="Play storm movie">▶</button>
+      <div class="scrub">
+        <div class="time-row">
+          <span id="timeLabel" class="time-label">Loading…</span>
+        </div>
+        <input id="slider" type="range" min="0" max="0" value="0" step="1" aria-label="Time travel slider">
+      </div>
+    </div>
+  </section>
+
+  <div id="loading" class="loading" aria-hidden="true">☁️</div>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/audio-fx.js"></script>
+  <script src="js/radar-engine.js"></script>
+  <script src="js/mascot.js"></script>
+  <script src="js/stamps.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "appId": "com.cyserman.kidradar",
+  "appName": "KidRadar",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#7fd3ff"
+  }
+}

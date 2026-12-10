@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">KidRadar</string>
+    <string name="title_activity_main">KidRadar</string>
+    <string name="package_name">com.cyserman.kidradar</string>
+    <string name="custom_url_scheme">com.cyserman.kidradar</string>
+</resources>
