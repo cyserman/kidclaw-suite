@@ -11,7 +11,7 @@ Exit code 1 lists every problem; 0 means the house is clean.
 import collections, hashlib, pathlib, re, subprocess, sys
 
 root = pathlib.Path(subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip())
-files = [f for f in subprocess.check_output(["git", "ls-files"], cwd=root, text=True).splitlines() if f]
+files = sorted({f for f in subprocess.check_output(["git", "ls-files"], cwd=root, text=True).splitlines() if f})  # set: unmerged files are listed once per merge stage
 problems = []
 
 house = (root / "HOUSE.md").read_text(encoding="utf-8")
