@@ -1,9 +1,27 @@
-const CACHE_VERSION = 'heart-pocket-v2';
-const PRECACHE_URLS = ['./', './index.html', './manifest.json'];
+const CACHE_PREFIX = 'heart-pocket-v';
+const CACHE_VERSION = CACHE_PREFIX + 'icons-1';
+const PRECACHE_URLS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './favicon.png',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-192-maskable.png',
+  './icons/icon-512-maskable.png',
+  './icons/apple-touch-icon.png',
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_VERSION).then((cache) => cache.addAll(PRECACHE_URLS)).catch(() => {}),
+    caches.open(CACHE_VERSION).then(async (cache) => {
+      await cache.addAll(PRECACHE_URLS);
+      const shell = await cache.match('./index.html');
+      const html = await shell.text();
+      const assets = [...html.matchAll(/(?:src|href)="(\.\/assets\/[^"]+)"/g)]
+        .map((match) => match[1]);
+      await cache.addAll(assets);
+    }),
   );
   self.skipWaiting();
 });
@@ -11,7 +29,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((key) => key !== CACHE_VERSION).map((key) => caches.delete(key))),
+      Promise.all(keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_VERSION).map((key) => caches.delete(key))),
     ),
   );
   self.clients.claim();

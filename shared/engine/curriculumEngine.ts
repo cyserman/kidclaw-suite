@@ -1,7 +1,7 @@
 import cardsData from '../curriculum/cards.json';
 import phonicsData from '../curriculum/phonics.json';
 import quizzesData from '../curriculum/quizzes.json';
-import { Turn } from './turnFairness';
+import { Turn, KID_NAMES, BOTH_KIDS } from './turnFairness';
 
 export type Subject = 'Geography' | 'Stars' | 'Math' | 'Phonics' | 'Physics';
 
@@ -50,8 +50,8 @@ const DEFAULT_PROGRESS: ProgressState = {
     Physics: 0,
   },
   byTurn: {
-    LEIF: 0,
-    LOUIE: 0,
+    KID1: 0,
+    KID2: 0,
     TEAM: 0,
   },
   totalStars: 0,
@@ -77,7 +77,7 @@ export function getOfflineQuiz(subject: Subject): QuizItem {
 
 export function getOfflineChatReply(input: string, turn: Turn = 'TEAM'): string {
   const q = input.toLowerCase();
-  const who = turn === 'LEIF' ? 'Leif' : turn === 'LOUIE' ? 'Louie' : 'Leif and Louie';
+  const who = turn === 'TEAM' ? BOTH_KIDS : KID_NAMES[turn];
 
   for (const entry of PHONICS_DICTIONARY) {
     if (
@@ -122,6 +122,22 @@ export function getOfflineChatReply(input: string, turn: Turn = 'TEAM'): string 
   return `Hey ${who}, here is a cool ${randomCard.subject} discovery! ${randomCard.content} Tap another question to keep exploring!`;
 }
 
+// Older saves keyed stars by each child's name. Those keys came first and second
+// in the saved object, so carry them over to KID1/KID2 by position (no stars lost).
+function migrateByTurn(saved: Record<string, number>): ProgressState['byTurn'] {
+  const byTurn = { ...DEFAULT_PROGRESS.byTurn };
+  const known = Object.keys(byTurn) as Turn[];
+  for (const key of known) {
+    if (typeof saved[key] === 'number') byTurn[key] = saved[key];
+  }
+  const legacy = Object.keys(saved).filter((k) => !known.includes(k as Turn));
+  (['KID1', 'KID2'] as const).forEach((slot, i) => {
+    const old = legacy[i];
+    if (old && typeof saved[old] === 'number' && typeof saved[slot] !== 'number') byTurn[slot] = saved[old];
+  });
+  return byTurn;
+}
+
 export function loadProgress(): ProgressState {
   if (typeof window === 'undefined') return DEFAULT_PROGRESS;
   try {
@@ -130,7 +146,7 @@ export function loadProgress(): ProgressState {
     const parsed = JSON.parse(raw) as Partial<ProgressState>;
     return {
       bySubject: { ...DEFAULT_PROGRESS.bySubject, ...(parsed.bySubject || {}) },
-      byTurn: { ...DEFAULT_PROGRESS.byTurn, ...(parsed.byTurn || {}) },
+      byTurn: migrateByTurn((parsed.byTurn || {}) as Record<string, number>),
       totalStars: typeof parsed.totalStars === 'number' ? parsed.totalStars : 0,
     };
   } catch {

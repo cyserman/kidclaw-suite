@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0f172a" />
+    <link rel="icon" type="image/svg+xml" href="./brand/studio-icon.svg" />
     <title>KidClaw Suite — Code Memories Studio</title>
     <style>
       * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -25,7 +26,7 @@
       p.sub { color: #94a3b8; font-size: 1.1rem; margin: 0; }
       .grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
         gap: 20px;
       }
       a.card {
@@ -49,7 +50,8 @@
         outline: 3px solid #38bdf8;
         outline-offset: 3px;
       }
-      .icon { font-size: 2.5rem; margin-bottom: 12px; }
+      .studio { display: block; width: min(240px, 80%); height: auto; margin: 0 auto 16px; }
+      .icon { display: block; width: 64px; height: 64px; margin-bottom: 12px; }
       .title { font-size: 1.5rem; font-weight: 800; margin-bottom: 6px; }
       .desc { font-size: 0.98rem; color: #cbd5e1; line-height: 1.4; }
       .badge {
@@ -67,14 +69,15 @@
   <body>
     <main class="wrap">
       <header>
-        <h1>🚀 KidClaw Suite</h1>
+        <img class="studio" src="./brand/studio-lockup.svg" alt="Code Memories Studio" />
+        <h1>KidClaw Suite</h1>
         <p class="sub">Offline-first adventures for young builders — tap any app to play!</p>
       </header>
 
       <section class="grid">
         <a class="card" href="./explorer/">
           <div>
-            <div class="icon">🤖</div>
+            <img class="icon" src="./explorer/icons/icon-192.png" alt="" />
             <div class="title">KidClaw Explorer</div>
             <div class="desc">Phonics, math, stars, Marble Run physics, Smash Race, and Mini-Game Arcade.</div>
           </div>
@@ -83,7 +86,7 @@
 
         <a class="card" href="./kidatlas/">
           <div>
-            <div class="icon">☁️</div>
+            <img class="icon" src="./kidatlas/icons/icon-192.png" alt="" />
             <div class="title">Puff's Weather &amp; Map</div>
             <div class="desc">Explore states, weather adventures, and earn map stars with Puff the cloud.</div>
           </div>
@@ -92,7 +95,7 @@
 
         <a class="card" href="./recorder-quest/">
           <div>
-            <div class="icon">🎵</div>
+            <img class="icon" src="./recorder-quest/icons/icon-192.png" alt="" />
             <div class="title">Recorder Quest</div>
             <div class="desc">Music-class songbook, recorder fingerings, and sticker chart.</div>
           </div>
@@ -101,7 +104,7 @@
 
         <a class="card" href="./builders-bench/">
           <div>
-            <div class="icon">🔨</div>
+            <img class="icon" src="./builders-bench/icons/icon-192.png" alt="" />
             <div class="title">Builder's Bench</div>
             <div class="desc">Say it, draw it, send it to Dad: idea cards for your own apps.</div>
           </div>
@@ -110,7 +113,7 @@
 
         <a class="card" href="./heart-pocket/">
           <div>
-            <div class="icon">💛</div>
+            <img class="icon" src="./heart-pocket/icons/icon-192.png" alt="" />
             <div class="title">Secret Heart Pocket</div>
             <div class="desc">Cozy bedtime storybook reader with Goodnight, My Brave Boys.</div>
           </div>
@@ -120,5 +123,12 @@
 
       <footer>100% Offline-First • No Ads • No External Links • Safe for Age 6</footer>
     </main>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(console.error);
+        });
+      }
+    </script>
   </body>
 </html>

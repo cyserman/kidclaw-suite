@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Code Memories Studio">
+<rect width="512" height="512" rx="112" fill="#0f172a"/>
+<g transform="translate(53.5 76.0) scale(4.5)" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="10">
+  <path d="M22 17 L7 39 L22 61" stroke="#38bdf8"/>
+  <path d="M68 17 L83 39 L68 61" stroke="#38bdf8"/>
+  <g transform="translate(45 41) scale(1.22) translate(-45 -41)">
+    <path d="M45 58 C34 48 21 38 29 28 C35 20 42 24 45 30 C48 24 55 20 61 28 C69 38 56 48 45 58Z" fill="#f59e0b" stroke="none"/>
+  </g>
+</g>
+</svg>

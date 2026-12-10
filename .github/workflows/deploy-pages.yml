@@ -45,14 +45,19 @@ jobs:
       - name: Assemble GitHub Pages Artifact
         run: |
           mkdir -p _site/explorer _site/heart-pocket _site/kidatlas _site/recorder-quest
-          cp portal/index.html _site/index.html
+          cp portal/index.html portal/sw.js _site/
+          mkdir -p _site/brand
+          cp portal/brand/studio-*.svg _site/brand/
           touch _site/.nojekyll
           cp -r apps/kidclaw-explorer/dist/* _site/explorer/
           cp -r apps/heart-pocket-reader/dist/* _site/heart-pocket/
-          cp apps/kidatlas/index.html apps/kidatlas/manifest.json apps/kidatlas/sw.js _site/kidatlas/
-          cp apps/recorder-quest/index.html apps/recorder-quest/manifest.json apps/recorder-quest/sw.js _site/recorder-quest/
+          cp apps/kidatlas/index.html apps/kidatlas/manifest.json apps/kidatlas/sw.js apps/kidatlas/favicon.png _site/kidatlas/
+          cp -r apps/kidatlas/icons _site/kidatlas/
+          cp apps/recorder-quest/index.html apps/recorder-quest/manifest.json apps/recorder-quest/sw.js apps/recorder-quest/favicon.png _site/recorder-quest/
+          cp -r apps/recorder-quest/icons _site/recorder-quest/
           mkdir -p _site/builders-bench
-          cp apps/builders-bench/index.html apps/builders-bench/manifest.json apps/builders-bench/sw.js _site/builders-bench/
+          cp apps/builders-bench/index.html apps/builders-bench/manifest.json apps/builders-bench/sw.js apps/builders-bench/favicon.png _site/builders-bench/
+          cp -r apps/builders-bench/icons _site/builders-bench/
 
       - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3

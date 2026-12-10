@@ -1,6 +1,6 @@
 # Heart Pocket Reader (Secret Heart Pocket)
 
-Offline-first bedtime story reader for **Leif and Louie (age 6)**, built with the **Cozy Storybook** (`night` + `ember`, `glass-warm`, `btn-ember`) design system from `secret-heart-pocket-ui-docs`.
+Offline-first bedtime story reader for **Lee and Lew (age 6)**, built with the **Cozy Storybook** (`night` + `ember`, `glass-warm`, `btn-ember`) design system from `secret-heart-pocket-ui-docs`.
 
 ## Features
 - **Bundled Story**: *Goodnight, My Brave Boys — A Bedtime Poem from Daddy* (`src/data/stories.json`, sourced from `assets/Goodnight, My Brave Boys.pdf`).

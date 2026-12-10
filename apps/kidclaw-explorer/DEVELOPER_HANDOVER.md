@@ -73,7 +73,7 @@ When generating content for KidClaw:
 
 ## ✅ Completed Offline-First & Curriculum Upgrades (Phase 3.1–3.3)
 1.  **Phonetic Dictionary (`shared/curriculum/phonics.json`)**: Bundled JSON dictionary covering Letter Sounds, CVC Blending, Digraphs, Blends, and Nano-Dictionary words with rhyme lists, surfaced in the **Sound It Out** screen.
-2.  **Curriculum & Progress Engine (`shared/engine/curriculumEngine.ts` + `shared/curriculum/quizzes.json`)**: Offline 20-question quiz bank across all 5 subjects, offline chat matcher, `localStorage` star progress tracking per subject and twin turn (`LEIF`, `LOUIE`, `TEAM`), and the Truth Spine trip sign-off.
+2.  **Curriculum & Progress Engine (`shared/engine/curriculumEngine.ts` + `shared/curriculum/quizzes.json`)**: Offline 20-question quiz bank across all 5 subjects, offline chat matcher, `localStorage` star progress tracking per subject and twin turn (`KID1`, `KID2`, `TEAM`), and the Truth Spine trip sign-off.
 3.  **NanoClaw Expansion**: Added **Nano Gravity** mode to `MarbleRunBuilder.tsx`, 3 bundled offline HTML5 games (`Space Rocket Racer`, `Dinosaur Jump`, `Color Matcher`) in `GameStudio.tsx`, and child-safe Tap-to-Ask quick questions in Chat.
 4.  **Sound Effects (`shared/audio-tts/index.ts`)**: Web Audio API synthesized `playSfx` (`boop`, `ding`, `tryAgain`, `vroom`, `drop`) paired with device Web Speech TTS.
 
