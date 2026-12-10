@@ -27,3 +27,6 @@ _to_delete/
 # Private review records kept locally
 /Incoming_project_files/KidClaw Suite Review.xlsx
 /Incoming_project_files/ChatGPT Review Verdicts and Record Map.xlsx
+
+# Local drop folder for files handed over between agents (never committed)
+Incoming_project_files/
