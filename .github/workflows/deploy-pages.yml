@@ -58,6 +58,9 @@ jobs:
           mkdir -p _site/builders-bench
           cp apps/builders-bench/index.html apps/builders-bench/manifest.json apps/builders-bench/sw.js apps/builders-bench/favicon.png _site/builders-bench/
           cp -r apps/builders-bench/icons _site/builders-bench/
+          mkdir -p _site/harmonica-quest
+          cp apps/harmonica-quest/index.html apps/harmonica-quest/manifest.json apps/harmonica-quest/sw.js apps/harmonica-quest/favicon.png _site/harmonica-quest/
+          cp -r apps/harmonica-quest/icons _site/harmonica-quest/
 
       - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3

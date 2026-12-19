@@ -13,6 +13,7 @@ One home per thing. If it is listed here, edit it at this path and nowhere else.
 | KidClaw Explorer | `apps/kidclaw-explorer/` |
 | Puff's Weather & Map (KidAtlas) | `apps/kidatlas/` |
 | Recorder Quest | `apps/recorder-quest/` |
+| Harmonica Quest | `apps/harmonica-quest/` |
 | Heart Pocket reader | `apps/heart-pocket-reader/` |
 | Builder's Bench | `apps/builders-bench/` |
 | Road-trip co-pilot shell | `apps/kidclaw-roadtrip/` |

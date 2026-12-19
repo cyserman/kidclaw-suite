@@ -18,6 +18,7 @@ APPS = {
     "recorder-quest": "🎵",
     "heart-pocket-reader": "🌙",
     "builders-bench": "🔨",
+    "harmonica-quest": "🎶",
 }
 PUBLIC_APPS = {"kidclaw-explorer", "heart-pocket-reader"}
 NAVY = "#0f172a"
