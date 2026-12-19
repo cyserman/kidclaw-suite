@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'kidclaw-portal-';
-const CACHE_VERSION = CACHE_PREFIX + 'v1';
+const CACHE_VERSION = CACHE_PREFIX + 'v2';
 const PORTAL_FILES = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const PORTAL_FILES = [
   './kidatlas/icons/icon-192.png',
   './recorder-quest/icons/icon-192.png',
   './builders-bench/icons/icon-192.png',
+  './harmonica-quest/icons/icon-192.png',
   './heart-pocket/icons/icon-192.png',
 ];
 const PORTAL_URLS = new Set(PORTAL_FILES.map((path) => new URL(path, self.registration.scope).href));

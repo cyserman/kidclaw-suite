@@ -64,15 +64,73 @@
         color: #7dd3fc;
       }
       footer { text-align: center; margin-top: 32px; color: #64748b; font-size: 0.9rem; }
+      /* Christmas dress-up: only active while <body> has .xmas (Dec 1 to Jan 6). */
+      .xmas-only { display: none; }
+      body.xmas { background: radial-gradient(circle at top, #14532d 0%, #052e1b 45%, #020f0a 100%); padding-top: 56px; }
+      .xmas p.sub { color: #d1fae5; }
+      .xmas footer { color: #a7c4b5; }
+      .xmas a.card { border-color: #dc2626; border-top: 12px solid #f8fafc; }
+      .xmas a.card:nth-child(even) { border-color: #16a34a; border-top-color: #f8fafc; }
+      .xmas a.card:hover, .xmas a.card:focus-visible { outline-color: #facc15; }
+      .xmas .badge { color: #fde68a; }
+      .xmas .lights { display: flex; justify-content: space-around; position: absolute; top: 0; left: 0; right: 0; height: 44px; border-top: 3px solid #166534; overflow: hidden; pointer-events: none; }
+      .lights i { width: 14px; height: 20px; margin-top: 6px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 14px 3px currentColor; color: #ef444499; animation: twinkle 2.4s ease-in-out infinite; }
+      .lights i:nth-child(4n+2) { background: #facc15; color: #facc1599; animation-delay: .6s; }
+      .lights i:nth-child(4n+3) { background: #22c55e; color: #22c55e99; animation-delay: 1.2s; }
+      .lights i:nth-child(4n) { background: #38bdf8; color: #38bdf899; animation-delay: 1.8s; }
+      @keyframes twinkle { 50% { opacity: .45; } }
+      .xmas .snow { display: block; position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 2; }
+      .snow i { position: absolute; top: -12px; border-radius: 50%; background: #fff; opacity: .75; animation: fall linear infinite; }
+      @keyframes fall { to { transform: translate(24px, 105vh); } }
+      .xmas .tree-panel { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 24px; margin-bottom: 28px; text-align: center; }
+      #tree { width: 190px; height: 230px; padding: 0; border: 0; border-radius: 28px; background: transparent; cursor: pointer; }
+      #tree:focus-visible { outline: 3px solid #facc15; outline-offset: 3px; }
+      #tree svg { width: 100%; height: 100%; }
+      #tree .orn { opacity: 0; transition: opacity .3s; }
+      #tree .orn.on { opacity: 1; }
+      #tree .star { fill: #4b5563; }
+      #tree.done .star { fill: #facc15; filter: drop-shadow(0 0 8px #facc15); }
+      .sleeps { font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 800; color: #fde68a; margin: 0 0 6px; }
+      .hint { font-size: 1.1rem; margin: 0; color: #d1fae5; }
+      @media (prefers-reduced-motion: reduce) {
+        .lights i { animation: none; }
+        .xmas .snow { display: none; }
+      }
     </style>
   </head>
   <body>
+    <div class="xmas-only lights" aria-hidden="true"></div>
+    <div class="xmas-only snow" aria-hidden="true"></div>
     <main class="wrap">
       <header>
         <img class="studio" src="./brand/studio-lockup.svg" alt="Code Memories Studio" />
         <h1>KidClaw Suite</h1>
         <p class="sub">Offline-first adventures for young builders — tap any app to play!</p>
       </header>
+
+      <section class="xmas-only tree-panel">
+        <button id="tree" type="button" aria-label="Decorate the Christmas tree">
+          <svg viewBox="0 0 200 230" aria-hidden="true">
+            <rect x="86" y="190" width="28" height="30" rx="4" fill="#92400e" />
+            <path d="M100 28 L146 100 H122 L162 150 H136 L180 198 H20 L64 150 H38 L78 100 H54 Z" fill="#16a34a" stroke="#86efac" stroke-width="3" stroke-linejoin="round" />
+              <circle class="orn" cx="100" cy="66" r="9" fill="#ef4444" />
+              <circle class="orn" cx="84" cy="96" r="9" fill="#facc15" />
+              <circle class="orn" cx="118" cy="104" r="9" fill="#38bdf8" />
+              <circle class="orn" cx="70" cy="128" r="9" fill="#f472b6" />
+              <circle class="orn" cx="104" cy="134" r="9" fill="#ef4444" />
+              <circle class="orn" cx="136" cy="142" r="9" fill="#facc15" />
+              <circle class="orn" cx="52" cy="172" r="9" fill="#38bdf8" />
+              <circle class="orn" cx="86" cy="166" r="9" fill="#facc15" />
+              <circle class="orn" cx="118" cy="178" r="9" fill="#f472b6" />
+              <circle class="orn" cx="150" cy="174" r="9" fill="#ef4444" />
+            <path class="star" d="M100 4 L107 20 L124 22 L111 33 L115 50 L100 41 L85 50 L89 33 L76 22 L93 20 Z" />
+          </svg>
+        </button>
+        <div>
+          <p class="sleeps" id="sleeps"></p>
+          <p class="hint" id="hint" aria-live="polite">Tap the tree to decorate it!</p>
+        </div>
+      </section>
 
       <section class="grid">
         <a class="card" href="./explorer/">
@@ -102,6 +160,15 @@
           <span class="badge">Offline PWA • Open</span>
         </a>
 
+        <a class="card" href="./harmonica-quest/">
+          <div>
+            <img class="icon" src="./harmonica-quest/icons/icon-192.png" alt="" />
+            <div class="title">Harmonica Quest</div>
+            <div class="desc">C harmonica breathing, songs, and sticker chart.</div>
+          </div>
+          <span class="badge">Offline PWA • Open</span>
+        </a>
+
         <a class="card" href="./builders-bench/">
           <div>
             <img class="icon" src="./builders-bench/icons/icon-192.png" alt="" />
@@ -124,6 +191,88 @@
       <footer>100% Offline-First • No Ads • No External Links • Safe for Age 6</footer>
     </main>
     <script>
+      (() => {
+        const now = new Date();
+        const month = now.getMonth();
+        const day = now.getDate();
+        if (!(month === 11 || (month === 0 && day <= 6))) return;
+        document.body.classList.add('xmas');
+        document.querySelector('meta[name="theme-color"]').content = '#052e1b';
+
+        const lights = document.querySelector('.lights');
+        for (let i = 0; i < 18; i++) lights.append(document.createElement('i'));
+        const snow = document.querySelector('.snow');
+        for (let i = 0; i < 40; i++) {
+          const flake = document.createElement('i');
+          const size = 3 + Math.random() * 6;
+          flake.style.cssText = `left:${Math.random() * 100}%;width:${size}px;height:${size}px;` +
+            `animation-duration:${7 + Math.random() * 9}s;animation-delay:-${Math.random() * 16}s`;
+          snow.append(flake);
+        }
+
+        const sleeps = month === 11 ? 25 - day : -1;
+        const greeting = sleeps > 1 ? `${sleeps} sleeps until Christmas!`
+          : sleeps === 1 ? '1 sleep until Christmas!'
+          : sleeps === 0 ? 'Merry Christmas!'
+          : 'Happy holidays!';
+        document.getElementById('sleeps').textContent = greeting;
+
+        const tree = document.getElementById('tree');
+        const hint = document.getElementById('hint');
+        const ornaments = [...tree.querySelectorAll('.orn')];
+        const KEY = 'kidclaw-xmas-ornaments';
+        let count = 0;
+        try { count = Math.min(Number(localStorage.getItem(KEY)) || 0, ornaments.length); } catch {}
+        let audio;
+        let greeted = false;
+
+        const draw = () => {
+          ornaments.forEach((orn, i) => orn.classList.toggle('on', i < count));
+          const done = count === ornaments.length;
+          tree.classList.toggle('done', done);
+          hint.textContent = done ? 'You lit the star! Tap to start again.'
+            : count ? `${ornaments.length - count} more to light the star!`
+            : 'Tap the tree to decorate it!';
+        };
+        const chime = (freqs) => {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audio = audio || new Ctx();
+          audio.resume();
+          freqs.forEach((freq, i) => {
+            const at = audio.currentTime + i * 0.12;
+            const osc = audio.createOscillator();
+            const gain = audio.createGain();
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.15, at);
+            gain.gain.exponentialRampToValueAtTime(0.001, at + 0.5);
+            osc.connect(gain).connect(audio.destination);
+            osc.start(at);
+            osc.stop(at + 0.5);
+          });
+        };
+        const say = (text) => {
+          if (!('speechSynthesis' in window)) return;
+          window.speechSynthesis.cancel();
+          window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+        };
+
+        tree.addEventListener('click', () => {
+          count = count === ornaments.length ? 0 : count + 1;
+          try { localStorage.setItem(KEY, String(count)); } catch {}
+          draw();
+          if (count === ornaments.length) {
+            chime([523, 659, 784, 1047]);
+            say('You lit the star! ' + greeting);
+          } else {
+            chime([659 + count * 40]);
+            if (!greeted) say(greeting);
+          }
+          greeted = true;
+        });
+        draw();
+      })();
+
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
           navigator.serviceWorker.register('./sw.js').catch(console.error);

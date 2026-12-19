@@ -15,6 +15,7 @@
 - `apps/kidclaw-explorer/` — Lead app (React 19 + Vite + TypeScript + Tailwind 4 + Konva + Matter.js PWA). Run `npm run lint && npm run build`.
 - `apps/kidatlas/` — *Puff's Weather & Map Adventure* (offline single-file HTML5 PWA).
 - `apps/recorder-quest/` — *Recorder Quest* music songbook & sticker chart (offline single-file HTML5 PWA).
+- `apps/harmonica-quest/` — *Harmonica Quest* C harmonica songbook & sticker chart (offline single-file HTML5 PWA).
 - `apps/heart-pocket-reader/` — *Secret Heart Pocket* bedtime story reader (React 19 + Vite + Tailwind 4 PWA). Run `npm run lint && npm run build`.
 - `apps/kidclaw-roadtrip/` — Placeholder for Android Auto thin shell (`prompts/03-roadtrip-aa-shell.md`).
 - `apps/playablegenie/` — **PARKED**; do not develop or merge.
